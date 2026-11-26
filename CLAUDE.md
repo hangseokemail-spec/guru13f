@@ -1,0 +1,9 @@
+이 앱은 Seoks 통합 계획(https://github.com/hangseokemail-spec/hangseokemail-spec.github.io/blob/main/core/PLAN.md)을 따른다. 원천 수집·휴장일·종목 이름표는 core/에서 읽고, 계약(5절)을 바꿀 때는 STATUS.md에 먼저 적는다.
+
+# 구루 13F (guru13f)
+
+- 화면: https://hangseokemail-spec.github.io/guru13f/ (이 저장소 main 브랜치 그대로 GitHub Pages)
+- 같은 앱의 claude.ai 아티팩트: https://claude.ai/artifact/BAkzozD2FQSvQkFLuMZLJc — 수집·계산 코드(`pipeline/*.py.txt`)와 기업 정보 캐시는 아티팩트 쪽에 있다.
+- 갱신: 예약 작업 "13F 구루 트래커 분기 업데이트"(매년 2·5·8·11월 18일 10:23 KST)가 SEC 13F를 다시 모아 `data/` 아래 JSON만 덮어쓴다. `index.html`·`data/profiles.json`·`data/names_ko.json`은 손으로 고친 정적 파일이라 예약 작업이 건드리지 않는다.
+- 통합 계획 5절 계약: 방출기는 `data/*`의 분기 매매를 읽는다. `data/stats.json`의 `quarter`(buy10·sell10·consensus 등)와 `data/firms/<id>.json`의 `trades` 칸 이름·위치를 바꾸기 전에 core/STATUS.md '계약 변경 예고'에 먼저 적는다.
+- 진행 기록: hangseokemail-spec.github.io 저장소 `core/STATUS.md`의 '13F' 줄만 고친다.
