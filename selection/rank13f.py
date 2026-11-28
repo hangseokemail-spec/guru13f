@@ -233,8 +233,14 @@ def compound(rs):
     return x - 1
 
 # ---------- 선정 ----------
-def select(windows_rank):
-    """선생님 기준: 1·4·12·20개 분기 상위 5곳씩 → 겹쳐서 20곳이 안 되면 4개 분기 다음 순위, 직전 분기 다음 순위 순서로 한 곳씩."""
+def select(windows_rank, r20=None):
+    """선생님 기준: 1·4·12·20개 분기 상위 5곳씩 → 겹쳐서 20곳이 안 되면 4개 분기 다음 순위, 직전 분기 다음 순위 순서로 한 곳씩.
+    거름(선생님 결정 2026-11-28 11:22): 20개 분기 수익률이 마이너스인 곳은 직전 분기 순위로는 뽑지 않는다
+    (뽑기·채움 둘 다. 20개 분기 기록이 없는 곳은 거르지 않음). 다른 구간 순위로는 뽑힐 수 있다."""
+    r20 = r20 or {}
+    blocked = {cid for cid, v in r20.items() if v is not None and v < 0}
+    windows_rank = dict(windows_rank)
+    windows_rank[1] = [x for x in windows_rank[1] if x[0] not in blocked]
     chosen, why = [], {}
     for w in WINDOWS:
         for cid, _ in windows_rank[w][:PICK]:
@@ -286,11 +292,12 @@ def rank(latest):
         e['quarterly'] = {p: round(v[0], 4) for p, v in sorted(q.items())}
         rows.append(e)
     for w in WINDOWS: wr[w].sort(key=lambda x: -x[1])
-    chosen, why = select(wr)
+    chosen, why = select(wr, {e['id']: e.get('r20') for e in rows})
     for e in rows:
         e['rank'] = {w: next((i + 1 for i, (cid, _) in enumerate(wr[w]) if cid == e['id']), None) for w in WINDOWS}
         e['picked'] = e['id'] in chosen
         e['why'] = why.get(e['id'], [])
+        e['filter1'] = e.get('r20') is not None and e['r20'] < 0   # 직전 분기 순위로 뽑지 않음
     out = {'latest': latest, 'built': datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC'),
            'rule': 'selection/RULES.md', 'windows': WINDOWS, 'candidates': len(cands),
            'eligible': {w: len(wr[w]) for w in WINDOWS}, 'spy': {p: round(v, 4) for p, v in spy.items()},
