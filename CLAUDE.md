@@ -5,5 +5,6 @@
 - 화면: https://hangseokemail-spec.github.io/guru13f/ (이 저장소 main 브랜치 그대로 GitHub Pages)
 - 같은 앱의 claude.ai 아티팩트: https://claude.ai/artifact/BAkzozD2FQSvQkFLuMZLJc — 수집·계산 코드(`pipeline/*.py.txt`)와 기업 정보 캐시는 아티팩트 쪽에 있다.
 - 갱신: 예약 작업 "13F 구루 트래커 분기 업데이트"(매년 2·5·8·11월 18일 10:23 KST)가 SEC 13F를 다시 모아 `data/` 아래 JSON만 덮어쓴다. `index.html`·`data/profiles.json`·`data/names_ko.json`은 손으로 고친 정적 파일이라 예약 작업이 건드리지 않는다.
+- **구루 선정(선생님 결정 2026-11-28)**: 다음 분기 갱신(2027-02-18)부터 화면의 20곳은 고정 명단이 아니라 `selection/RULES.md` 기준(후보 89곳 중 직전 1·4·12·20개 분기 수익률 상위 5곳씩, 겹치면 4분기·1분기 다음 순위로 번갈아 채움)으로 고른다. 도구 `selection/rank13f.py`(fetch → rank). 기록 `selection/db/`는 지우지 않는다(덧붙이기만, 빠진 구루 자료는 db/retired/로 옮김).
 - 통합 계획 5절 계약: 방출기는 `data/*`의 분기 매매를 읽는다. `data/stats.json`의 `quarter`(buy10·sell10·consensus 등)와 `data/firms/<id>.json`의 `trades` 칸 이름·위치를 바꾸기 전에 core/STATUS.md '계약 변경 예고'에 먼저 적는다.
 - 진행 기록: hangseokemail-spec.github.io 저장소 `core/STATUS.md`의 '13F' 줄만 고친다.
