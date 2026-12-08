@@ -1,6 +1,6 @@
 {
  "latest": "2026-09-30",
- "built": "2026-11-28 01:10 UTC",
+ "built": "2026-12-08 11:44 UTC",
  "rule": "selection/RULES.md",
  "windows": [
   1,
@@ -38,26 +38,36 @@
   "2026-09-30": 0.0212
  },
  "chosen": [
-  "shawspring",
   "elliott",
-  "icahn",
-  "ark",
   "paulson",
   "duquesne",
+  "hh",
+  "pabrai",
+  "glenview",
+  "pershing",
+  "yacktman",
+  "altarock",
+  "valueact",
   "whalerock",
   "primecap",
-  "glenview",
-  "cas",
   "lightstreet",
-  "appaloosa",
-  "pabrai",
-  "hh",
   "kahn",
-  "pershing",
   "maverick",
-  "yacktman",
   "fairfax",
-  "altarock"
+  "cas",
+  "appaloosa",
+  "coatue",
+  "ark",
+  "dorsey",
+  "oaktree",
+  "bravewarrior",
+  "semper",
+  "fairholme",
+  "firsteagle",
+  "bridgewater",
+  "oakmark",
+  "point72",
+  "polen"
  ],
  "rows": [
   {
@@ -110,7 +120,8 @@
     "20": 20
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "himalaya",
@@ -162,7 +173,8 @@
     "20": 16
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "dorsey",
@@ -213,8 +225,11 @@
     "12": 10,
     "20": 60
    },
-   "picked": false,
-   "why": []
+   "picked": true,
+   "why": [
+    "12분기 10위"
+   ],
+   "filter1": false
   },
   {
    "id": "baupost",
@@ -266,7 +281,8 @@
     "20": 75
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": true
   },
   {
    "id": "baillie",
@@ -318,7 +334,8 @@
     "20": 78
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": true
   },
   {
    "id": "tiger",
@@ -370,7 +387,8 @@
     "20": 65
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "coatue",
@@ -421,8 +439,11 @@
     "12": 7,
     "20": 59
    },
-   "picked": false,
-   "why": []
+   "picked": true,
+   "why": [
+    "12분기 7위"
+   ],
+   "filter1": false
   },
   {
    "id": "fisher",
@@ -474,7 +495,8 @@
     "20": 29
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "renaissance",
@@ -526,7 +548,8 @@
     "20": 17
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "aqr",
@@ -578,7 +601,8 @@
     "20": 25
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "man",
@@ -630,7 +654,8 @@
     "20": 37
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "duquesne",
@@ -683,10 +708,12 @@
    },
    "picked": true,
    "why": [
+    "1분기 3위",
     "4분기 1위",
     "12분기 3위",
     "20분기 1위"
-   ]
+   ],
+   "filter1": false
   },
   {
    "id": "bridgewater",
@@ -737,8 +764,11 @@
     "12": 25,
     "20": 24
    },
-   "picked": false,
-   "why": []
+   "picked": true,
+   "why": [
+    "채움: 4분기 13위"
+   ],
+   "filter1": false
   },
   {
    "id": "soros",
@@ -790,7 +820,8 @@
     "20": 80
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": true
   },
   {
    "id": "pershing",
@@ -843,8 +874,9 @@
    },
    "picked": true,
    "why": [
-    "채움: 1분기 10위"
-   ]
+    "1분기 7위"
+   ],
+   "filter1": false
   },
   {
    "id": "thirdpoint",
@@ -896,7 +928,8 @@
     "20": 69
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "oaktree",
@@ -947,8 +980,11 @@
     "12": 45,
     "20": 7
    },
-   "picked": false,
-   "why": []
+   "picked": true,
+   "why": [
+    "20분기 7위"
+   ],
+   "filter1": false
   },
   {
    "id": "appaloosa",
@@ -1001,8 +1037,10 @@
    },
    "picked": true,
    "why": [
+    "12분기 6위",
     "20분기 2위"
-   ]
+   ],
+   "filter1": false
   },
   {
    "id": "nps",
@@ -1054,7 +1092,8 @@
     "20": 21
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "cppib",
@@ -1106,7 +1145,8 @@
     "20": 44
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "akre",
@@ -1158,7 +1198,8 @@
     "20": 71
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "altarock",
@@ -1211,8 +1252,9 @@
    },
    "picked": true,
    "why": [
-    "채움: 1분기 12위"
-   ]
+    "1분기 9위"
+   ],
+   "filter1": false
   },
   {
    "id": "gates",
@@ -1264,7 +1306,8 @@
     "20": 15
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "oakmark",
@@ -1315,8 +1358,11 @@
     "12": 50,
     "20": 33
    },
-   "picked": false,
-   "why": []
+   "picked": true,
+   "why": [
+    "채움: 1분기 12위"
+   ],
+   "filter1": false
   },
   {
    "id": "bravewarrior",
@@ -1367,8 +1413,11 @@
     "12": 60,
     "20": 9
    },
-   "picked": false,
-   "why": []
+   "picked": true,
+   "why": [
+    "20분기 9위"
+   ],
+   "filter1": false
   },
   {
    "id": "fairholme",
@@ -1419,8 +1468,11 @@
     "12": 76,
     "20": 23
    },
-   "picked": false,
-   "why": []
+   "picked": true,
+   "why": [
+    "채움: 4분기 12위"
+   ],
+   "filter1": false
   },
   {
    "id": "icahn",
@@ -1471,10 +1523,9 @@
     "12": 83,
     "20": 81
    },
-   "picked": true,
-   "why": [
-    "1분기 3위"
-   ]
+   "picked": false,
+   "why": [],
+   "filter1": true
   },
   {
    "id": "semper",
@@ -1525,8 +1576,11 @@
     "12": 26,
     "20": 10
    },
-   "picked": false,
-   "why": []
+   "picked": true,
+   "why": [
+    "20분기 10위"
+   ],
+   "filter1": false
   },
   {
    "id": "davis",
@@ -1578,7 +1632,8 @@
     "20": 22
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "royce",
@@ -1630,7 +1685,8 @@
     "20": 35
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "cas",
@@ -1684,7 +1740,8 @@
    "picked": true,
    "why": [
     "12분기 1위"
-   ]
+   ],
+   "filter1": false
   },
   {
    "id": "abrams",
@@ -1736,7 +1793,8 @@
     "20": 53
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "greenlight",
@@ -1770,7 +1828,8 @@
     "20": null
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "wedgewood",
@@ -1822,7 +1881,8 @@
     "20": 32
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "shawspring",
@@ -1873,10 +1933,9 @@
     "12": 82,
     "20": 82
    },
-   "picked": true,
-   "why": [
-    "1분기 1위"
-   ]
+   "picked": false,
+   "why": [],
+   "filter1": true
   },
   {
    "id": "valleyforge",
@@ -1928,7 +1987,8 @@
     "20": 56
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "yacktman",
@@ -1981,8 +2041,9 @@
    },
    "picked": true,
    "why": [
-    "채움: 1분기 11위"
-   ]
+    "1분기 8위"
+   ],
+   "filter1": false
   },
   {
    "id": "hh",
@@ -2030,8 +2091,9 @@
    },
    "picked": true,
    "why": [
-    "채움: 1분기 7위"
-   ]
+    "1분기 4위"
+   ],
+   "filter1": false
   },
   {
    "id": "giverny",
@@ -2083,7 +2145,8 @@
     "20": 50
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "greenhaven",
@@ -2135,7 +2198,8 @@
     "20": 19
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "soundshore",
@@ -2187,7 +2251,8 @@
     "20": 18
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "jensen",
@@ -2239,7 +2304,8 @@
     "20": 63
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "egerton",
@@ -2291,7 +2357,8 @@
     "20": 43
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "ariel",
@@ -2343,7 +2410,8 @@
     "20": 52
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "greenlea",
@@ -2395,7 +2463,8 @@
     "20": 70
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "kahn",
@@ -2448,8 +2517,9 @@
    },
    "picked": true,
    "why": [
-    "채움: 4분기 8위"
-   ]
+    "4분기 8위"
+   ],
+   "filter1": false
   },
   {
    "id": "maverick",
@@ -2502,8 +2572,10 @@
    },
    "picked": true,
    "why": [
-    "채움: 4분기 9위"
-   ]
+    "4분기 9위",
+    "12분기 9위"
+   ],
+   "filter1": false
   },
   {
    "id": "lindsell",
@@ -2555,7 +2627,8 @@
     "20": 64
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "mairs",
@@ -2607,7 +2680,8 @@
     "20": 38
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "southeastern",
@@ -2659,7 +2733,8 @@
     "20": 74
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "scion",
@@ -2700,7 +2775,8 @@
     "20": null
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "pabrai",
@@ -2753,8 +2829,10 @@
    },
    "picked": true,
    "why": [
-    "채움: 4분기 6위"
-   ]
+    "1분기 5위",
+    "4분기 6위"
+   ],
+   "filter1": false
   },
   {
    "id": "trian",
@@ -2797,7 +2875,8 @@
     "20": null
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "punchcard",
@@ -2849,7 +2928,8 @@
     "20": 68
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "polen",
@@ -2900,8 +2980,11 @@
     "12": 73,
     "20": 73
    },
-   "picked": false,
-   "why": []
+   "picked": true,
+   "why": [
+    "채움: 1분기 13위"
+   ],
+   "filter1": false
   },
   {
    "id": "fairfax",
@@ -2951,8 +3034,9 @@
    },
    "picked": true,
    "why": [
-    "채움: 4분기 10위"
-   ]
+    "4분기 10위"
+   ],
+   "filter1": false
   },
   {
    "id": "pzena",
@@ -3004,7 +3088,8 @@
     "20": 41
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "olstein",
@@ -3047,7 +3132,8 @@
     "20": null
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "ruane",
@@ -3099,7 +3185,8 @@
     "20": 55
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "lonepine",
@@ -3151,7 +3238,8 @@
     "20": 67
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "fundsmith",
@@ -3203,7 +3291,8 @@
     "20": 61
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "markel",
@@ -3255,7 +3344,8 @@
     "20": 45
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "gardnerrusso",
@@ -3307,7 +3397,8 @@
     "20": 36
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "makaira",
@@ -3349,7 +3440,8 @@
     "20": null
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "tweedy",
@@ -3401,7 +3493,8 @@
     "20": 31
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "valueact",
@@ -3452,8 +3545,11 @@
     "12": 39,
     "20": 27
    },
-   "picked": false,
-   "why": []
+   "picked": true,
+   "why": [
+    "1분기 10위"
+   ],
+   "filter1": false
   },
   {
    "id": "viking",
@@ -3505,7 +3601,8 @@
     "20": 54
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "weitz",
@@ -3557,7 +3654,8 @@
     "20": 62
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "cantillon",
@@ -3609,7 +3707,8 @@
     "20": 34
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "d1",
@@ -3661,7 +3760,8 @@
     "20": 72
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "point72",
@@ -3712,8 +3812,11 @@
     "12": 16,
     "20": 11
    },
-   "picked": false,
-   "why": []
+   "picked": true,
+   "why": [
+    "채움: 4분기 14위"
+   ],
+   "filter1": false
   },
   {
    "id": "ark",
@@ -3766,8 +3869,9 @@
    },
    "picked": true,
    "why": [
-    "1분기 4위"
-   ]
+    "12분기 8위"
+   ],
+   "filter1": true
   },
   {
    "id": "gotham",
@@ -3819,7 +3923,8 @@
     "20": 26
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "millervalue",
@@ -3871,7 +3976,8 @@
     "20": 40
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "firsteagle",
@@ -3922,8 +4028,11 @@
     "12": 30,
     "20": 13
    },
-   "picked": false,
-   "why": []
+   "picked": true,
+   "why": [
+    "채움: 1분기 11위"
+   ],
+   "filter1": false
   },
   {
    "id": "dodgecox",
@@ -3975,7 +4084,8 @@
     "20": 42
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "altimeter",
@@ -4027,7 +4137,8 @@
     "20": 77
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": true
   },
   {
    "id": "glenview",
@@ -4080,8 +4191,11 @@
    },
    "picked": true,
    "why": [
-    "4분기 5위"
-   ]
+    "1분기 6위",
+    "4분기 5위",
+    "20분기 6위"
+   ],
+   "filter1": false
   },
   {
    "id": "elliott",
@@ -4134,10 +4248,11 @@
    },
    "picked": true,
    "why": [
-    "1분기 2위",
+    "1분기 1위",
     "4분기 3위",
     "20분기 3위"
-   ]
+   ],
+   "filter1": false
   },
   {
    "id": "starboard",
@@ -4189,7 +4304,8 @@
     "20": 47
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "jana",
@@ -4241,7 +4357,8 @@
     "20": 57
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "sachem",
@@ -4293,7 +4410,8 @@
     "20": 49
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "whalerock",
@@ -4349,7 +4467,8 @@
     "4분기 2위",
     "12분기 2위",
     "20분기 4위"
-   ]
+   ],
+   "filter1": false
   },
   {
    "id": "durable",
@@ -4401,7 +4520,8 @@
     "20": 79
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": true
   },
   {
    "id": "lightstreet",
@@ -4454,8 +4574,10 @@
    },
    "picked": true,
    "why": [
+    "4분기 7위",
     "12분기 5위"
-   ]
+   ],
+   "filter1": false
   },
   {
    "id": "thirdavenue",
@@ -4507,7 +4629,8 @@
     "20": 12
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "citadel",
@@ -4559,7 +4682,8 @@
     "20": 30
    },
    "picked": false,
-   "why": []
+   "why": [],
+   "filter1": false
   },
   {
    "id": "paulson",
@@ -4612,10 +4736,11 @@
    },
    "picked": true,
    "why": [
-    "1분기 5위",
+    "1분기 2위",
     "12분기 4위",
     "20분기 5위"
-   ]
+   ],
+   "filter1": false
   },
   {
    "id": "primecap",
@@ -4668,8 +4793,10 @@
    },
    "picked": true,
    "why": [
-    "4분기 4위"
-   ]
+    "4분기 4위",
+    "20분기 8위"
+   ],
+   "filter1": false
   }
  ]
 }
