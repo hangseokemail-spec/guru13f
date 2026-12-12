@@ -2,7 +2,7 @@
 
 # 구루 13F (guru13f)
 
-- **본문 문단은 허브 `core/ui/textfit.js`(지우지 말 것)** — 2026-12-10 석스님 "양쪽 정렬 + 글자 사이 고르게, 앞으로 모든 글"(허브 core/WRITING.md 3절). `index.html` 끝의 `<script src="/core/ui/textfit.js" defer>` 한 줄이 모든 문단을 양쪽 정렬하고 줄마다 자간을 고르게 맞춘다. 직접 흉내 내지 않는다.
+- **본문 문단은 허브 `core/ui/textfit.js`(지우지 말 것)** — 2026-12-10 석스님 "양쪽 정렬 + 글자 사이 고르게, 앞으로 모든 글"(허브 core/WRITING.md 3절). `index.html` 끝의 `<script src="/core/ui/textfit.js?v=5" data-all defer>` 한 줄이 모든 문단을 양쪽 정렬하고 줄마다 자간을 고르게 맞춘다. 직접 흉내 내지 않는다. **12/13부터 `data-all`(모든 글 모드, `textfit.js?v=5`)** — 칸 이름을 `text-overflow:ellipsis`로 자르지 않고 감는다. **올리기 전 허브 사본을 루트로 띄워 `python3 core/ui/audit_textfit.py --root <허브+이 저장소를 /guru13f/에 둔 폴더> --url /guru13f/ --sizes 세로,가로,폰` 들쭉 0**(규칙 허브 core/WRITING.md 3절).
 - **조사 중복 금지 — 이미 읽은 사실은 다시 찾지 않는다(전체 지침, 2026-12-05 선생님 "2번으로 가자. 이거 전체 지침으로 확정해서 뿌려")**: 웹 검색·페이지 열기 전에 이미 받은 자료(그날 묶음·읽기 일꾼 주제 JSON·사건풀·소화 카드·원인 카드 `core/data/why/`·조사원 요약·다른 앱 결과물)를 먼저 본다. 거기 **출처와 함께** 있는 사실·숫자는 다시 찾지 않고 그 출처를 그대로 쓴다. '출처 3곳 이상'·'숫자마다 원문 열기' 같은 확인 규칙은 **새로 찾은 사실**과 출처 없이 텔레그램·X·SNS에서만 나온 숫자에만 적용한다. 같은 사실을 두 일꾼이 따로 찾지 않는다(나눠 받은 몫만). 품질 규칙(숫자는 자료에 있는 것만, 확인 못 하면 partial·rumor·추정 표시)은 그대로. 금융 앱 표지 그림은 「표지 그림실」만 그린다(허브 `core/assets/COVER_STUDIO.md` — 표지가 필요하면 `core/assets/cover_requests/`에 요청 파일).
 - 화면: https://hangseokemail-spec.github.io/guru13f/ (이 저장소 main 브랜치 그대로 GitHub Pages)
 - 같은 앱의 claude.ai 아티팩트: https://claude.ai/artifact/BAkzozD2FQSvQkFLuMZLJc — 옛 사본(12/8에 코드·기업 정보 캐시를 이 저장소 `pipeline/`로 옮김, 이제 저장소가 원본).
