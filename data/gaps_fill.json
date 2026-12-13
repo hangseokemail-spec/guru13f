@@ -1,0 +1,760 @@
+{
+ "at": "2026-12-13T10:55+09:00",
+ "_설명": "허브 core/tools/fill_gaps.py guru13f — 업종 미분류를 공동 풀 업종으로 채운 칸(src·asof, 분기 업종 비중도 그만큼 옮김)과 빈 칸 까닭(na 원래 없음·blocked 원천 없음·open 원인 미확인) 개수. 값을 지어내지 않음.",
+ "filled": [
+  {
+   "file": "firms/appaloosa.json",
+   "p": "2023-09-30",
+   "t": "ET",
+   "field": "sector",
+   "value": "에너지",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/appaloosa.json",
+   "p": "2023-12-31",
+   "t": "ET",
+   "field": "sector",
+   "value": "에너지",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/appaloosa.json",
+   "p": "2024-03-31",
+   "t": "ET",
+   "field": "sector",
+   "value": "에너지",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/appaloosa.json",
+   "p": "2024-06-30",
+   "t": "ET",
+   "field": "sector",
+   "value": "에너지",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/appaloosa.json",
+   "p": "2024-09-30",
+   "t": "ET",
+   "field": "sector",
+   "value": "에너지",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/appaloosa.json",
+   "p": "2024-12-31",
+   "t": "ET",
+   "field": "sector",
+   "value": "에너지",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/appaloosa.json",
+   "p": "2025-03-31",
+   "t": "ET",
+   "field": "sector",
+   "value": "에너지",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/appaloosa.json",
+   "p": "2025-06-30",
+   "t": "ET",
+   "field": "sector",
+   "value": "에너지",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/appaloosa.json",
+   "p": "2025-09-30",
+   "t": "ET",
+   "field": "sector",
+   "value": "에너지",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/appaloosa.json",
+   "p": "2025-12-31",
+   "t": "ET",
+   "field": "sector",
+   "value": "에너지",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/appaloosa.json",
+   "p": "2026-03-31",
+   "t": "ET",
+   "field": "sector",
+   "value": "에너지",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/appaloosa.json",
+   "p": "2026-06-30",
+   "t": "ET",
+   "field": "sector",
+   "value": "에너지",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/appaloosa.json",
+   "p": "2026-09-30",
+   "t": "ET",
+   "field": "sector",
+   "value": "에너지",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/ark.json",
+   "p": "2023-09-30",
+   "t": "ROKU",
+   "field": "sector",
+   "value": "통신",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/ark.json",
+   "p": "2023-12-31",
+   "t": "ROKU",
+   "field": "sector",
+   "value": "통신",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/ark.json",
+   "p": "2024-03-31",
+   "t": "ROKU",
+   "field": "sector",
+   "value": "통신",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/ark.json",
+   "p": "2024-06-30",
+   "t": "ROKU",
+   "field": "sector",
+   "value": "통신",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/ark.json",
+   "p": "2024-09-30",
+   "t": "ROKU",
+   "field": "sector",
+   "value": "통신",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/ark.json",
+   "p": "2024-12-31",
+   "t": "ROKU",
+   "field": "sector",
+   "value": "통신",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/ark.json",
+   "p": "2025-03-31",
+   "t": "ROKU",
+   "field": "sector",
+   "value": "통신",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/ark.json",
+   "p": "2025-06-30",
+   "t": "ROKU",
+   "field": "sector",
+   "value": "통신",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/ark.json",
+   "p": "2025-09-30",
+   "t": "ROKU",
+   "field": "sector",
+   "value": "통신",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/ark.json",
+   "p": "2025-12-31",
+   "t": "ROKU",
+   "field": "sector",
+   "value": "통신",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/ark.json",
+   "p": "2026-03-31",
+   "t": "ROKU",
+   "field": "sector",
+   "value": "통신",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/ark.json",
+   "p": "2026-06-30",
+   "t": "PSNL",
+   "field": "sector",
+   "value": "헬스케어",
+   "src": "pool:companies",
+   "asof": "2026-12-08"
+  },
+  {
+   "file": "firms/ark.json",
+   "p": "2026-09-30",
+   "t": "PSNL",
+   "field": "sector",
+   "value": "헬스케어",
+   "src": "pool:companies",
+   "asof": "2026-12-08"
+  },
+  {
+   "file": "firms/bravewarrior.json",
+   "p": "2026-03-31",
+   "t": "ET",
+   "field": "sector",
+   "value": "에너지",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/bravewarrior.json",
+   "p": "2026-06-30",
+   "t": "ET",
+   "field": "sector",
+   "value": "에너지",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/duquesne.json",
+   "p": "2025-03-31",
+   "t": "ROKU",
+   "field": "sector",
+   "value": "통신",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/duquesne.json",
+   "p": "2025-06-30",
+   "t": "ROKU",
+   "field": "sector",
+   "value": "통신",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/duquesne.json",
+   "p": "2025-09-30",
+   "t": "ROKU",
+   "field": "sector",
+   "value": "통신",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/duquesne.json",
+   "p": "2025-12-31",
+   "t": "ROKU",
+   "field": "sector",
+   "value": "통신",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/duquesne.json",
+   "p": "2026-03-31",
+   "t": "ROKU",
+   "field": "sector",
+   "value": "통신",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/duquesne.json",
+   "p": "2026-06-30",
+   "t": "ROKU",
+   "field": "sector",
+   "value": "통신",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/duquesne.json",
+   "p": "2026-09-30",
+   "t": "ROKU",
+   "field": "sector",
+   "value": "통신",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/elliott.json",
+   "p": "2023-09-30",
+   "t": "VAL",
+   "field": "sector",
+   "value": "에너지",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/elliott.json",
+   "p": "2023-12-31",
+   "t": "VAL",
+   "field": "sector",
+   "value": "에너지",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/fairfax.json",
+   "p": "2026-06-30",
+   "t": "KSPI",
+   "field": "sector",
+   "value": "기술",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/fairfax.json",
+   "p": "2026-09-30",
+   "t": "KSPI",
+   "field": "sector",
+   "value": "기술",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/fairholme.json",
+   "p": "2024-12-31",
+   "t": "ET",
+   "field": "sector",
+   "value": "에너지",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/fairholme.json",
+   "p": "2025-03-31",
+   "t": "ET",
+   "field": "sector",
+   "value": "에너지",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/fairholme.json",
+   "p": "2025-06-30",
+   "t": "ET",
+   "field": "sector",
+   "value": "에너지",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/fairholme.json",
+   "p": "2025-09-30",
+   "t": "ET",
+   "field": "sector",
+   "value": "에너지",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/fairholme.json",
+   "p": "2025-12-31",
+   "t": "ET",
+   "field": "sector",
+   "value": "에너지",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/glenview.json",
+   "p": "2025-09-30",
+   "t": "TECH",
+   "field": "sector",
+   "value": "헬스케어",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/glenview.json",
+   "p": "2025-12-31",
+   "t": "TECH",
+   "field": "sector",
+   "value": "헬스케어",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/kahn.json",
+   "p": "2023-09-30",
+   "t": "NYCB",
+   "field": "sector",
+   "value": "금융",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/kahn.json",
+   "p": "2023-12-31",
+   "t": "NYCB",
+   "field": "sector",
+   "value": "금융",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/kahn.json",
+   "p": "2024-03-31",
+   "t": "NYCB",
+   "field": "sector",
+   "value": "금융",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/kahn.json",
+   "p": "2024-06-30",
+   "t": "NYCB",
+   "field": "sector",
+   "value": "금융",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/kahn.json",
+   "p": "2024-09-30",
+   "t": "NYCB",
+   "field": "sector",
+   "value": "금융",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/maverick.json",
+   "p": "2025-09-30",
+   "t": "TECH",
+   "field": "sector",
+   "value": "헬스케어",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/maverick.json",
+   "p": "2025-12-31",
+   "t": "TECH",
+   "field": "sector",
+   "value": "헬스케어",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/maverick.json",
+   "p": "2026-03-31",
+   "t": "TECH",
+   "field": "sector",
+   "value": "헬스케어",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/maverick.json",
+   "p": "2026-06-30",
+   "t": "TECH",
+   "field": "sector",
+   "value": "헬스케어",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/maverick.json",
+   "p": "2026-09-30",
+   "t": "TECH",
+   "field": "sector",
+   "value": "헬스케어",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/oaktree.json",
+   "p": "2025-12-31",
+   "t": "KRSP",
+   "field": "sector",
+   "value": "금융",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/oaktree.json",
+   "p": "2026-03-31",
+   "t": "KRSP",
+   "field": "sector",
+   "value": "금융",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/oaktree.json",
+   "p": "2026-03-31",
+   "t": "BMM",
+   "field": "sector",
+   "value": "소재",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/oaktree.json",
+   "p": "2026-06-30",
+   "t": "KRSP",
+   "field": "sector",
+   "value": "금융",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/oaktree.json",
+   "p": "2026-06-30",
+   "t": "BMM",
+   "field": "sector",
+   "value": "소재",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/oaktree.json",
+   "p": "2026-09-30",
+   "t": "KRSP",
+   "field": "sector",
+   "value": "금융",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/pabrai.json",
+   "p": "2023-09-30",
+   "t": "CEIX",
+   "field": "sector",
+   "value": "에너지",
+   "src": "pool:companies",
+   "asof": "2026-12-08"
+  },
+  {
+   "file": "firms/pabrai.json",
+   "p": "2023-12-31",
+   "t": "CEIX",
+   "field": "sector",
+   "value": "에너지",
+   "src": "pool:companies",
+   "asof": "2026-12-08"
+  },
+  {
+   "file": "firms/pabrai.json",
+   "p": "2024-03-31",
+   "t": "CEIX",
+   "field": "sector",
+   "value": "에너지",
+   "src": "pool:companies",
+   "asof": "2026-12-08"
+  },
+  {
+   "file": "firms/pabrai.json",
+   "p": "2024-06-30",
+   "t": "CEIX",
+   "field": "sector",
+   "value": "에너지",
+   "src": "pool:companies",
+   "asof": "2026-12-08"
+  },
+  {
+   "file": "firms/pabrai.json",
+   "p": "2024-09-30",
+   "t": "CEIX",
+   "field": "sector",
+   "value": "에너지",
+   "src": "pool:companies",
+   "asof": "2026-12-08"
+  },
+  {
+   "file": "firms/pabrai.json",
+   "p": "2024-12-31",
+   "t": "CEIX",
+   "field": "sector",
+   "value": "에너지",
+   "src": "pool:companies",
+   "asof": "2026-12-08"
+  },
+  {
+   "file": "firms/pabrai.json",
+   "p": "2025-03-31",
+   "t": "VAL",
+   "field": "sector",
+   "value": "에너지",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/pabrai.json",
+   "p": "2025-06-30",
+   "t": "VAL",
+   "field": "sector",
+   "value": "에너지",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/pabrai.json",
+   "p": "2025-09-30",
+   "t": "VAL",
+   "field": "sector",
+   "value": "에너지",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/pabrai.json",
+   "p": "2025-12-31",
+   "t": "VAL",
+   "field": "sector",
+   "value": "에너지",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/pabrai.json",
+   "p": "2026-06-30",
+   "t": "KSPI",
+   "field": "sector",
+   "value": "기술",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/pabrai.json",
+   "p": "2026-09-30",
+   "t": "KSPI",
+   "field": "sector",
+   "value": "기술",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/polen.json",
+   "p": "2026-03-31",
+   "t": "BELFB",
+   "field": "sector",
+   "value": "기술",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  },
+  {
+   "file": "firms/polen.json",
+   "p": "2026-03-31",
+   "t": "CECO",
+   "field": "sector",
+   "value": "산업재",
+   "src": "pool:companies",
+   "asof": "2026-12-08"
+  },
+  {
+   "file": "firms/polen.json",
+   "p": "2026-06-30",
+   "t": "CECO",
+   "field": "sector",
+   "value": "산업재",
+   "src": "pool:companies",
+   "asof": "2026-12-08"
+  },
+  {
+   "file": "stats.json",
+   "p": "2023-09-30",
+   "t": "HHC",
+   "field": "sell10.sector",
+   "value": "부동산",
+   "src": "pool:companies",
+   "asof": "2026-11-19"
+  }
+ ],
+ "why": {
+  "na": {
+   "신규 편입 — 직전 분기 비교 없음": 2229,
+   "첫 분기 — 직전 보유가 없어 매매 효과 없음": 60,
+   "그 열이 늦게 시작 — 시작 전 구간": 609,
+   "13F 이력이 그 분기 수보다 짧음": 9,
+   "이름 칸은 설계상 비움(화면이 티커로 이름을 찾음)": 1863,
+   "신규·순위 밖 — 비교할 순위 없음": 323
+  },
+  "blocked": {
+   "매매 뒤 수익률 — 가격 없음(합병·상폐·티커 바뀜 추정)": 1305
+  },
+  "open": {
+   "매매 뒤 수익률 — WRB 시세 풀에 있음(map_prices가 풀에서 읽으면 채워짐)": 9,
+   "holdings rows 칸": 38,
+   "매매 뒤 수익률 — TECH 시세 풀에 있음(map_prices가 풀에서 읽으면 채워짐)": 6,
+   "매매 뒤 수익률 — SGOV 시세 풀에 있음(map_prices가 풀에서 읽으면 채워짐)": 21,
+   "매매 뒤 수익률 — VT 시세 풀에 있음(map_prices가 풀에서 읽으면 채워짐)": 3,
+   "picks sells.hit 칸": 1,
+   "picks sells.avg 칸": 1,
+   "compare rows.buys3 칸": 40,
+   "compare rows.sell_hit 칸": 1,
+   "quarter groups.spy.sell10 칸": 15,
+   "quarter groups.qqq.sell10 칸": 15,
+   "quarter groups.qqq.buy10n 칸": 4,
+   "quarter groups.spy.buy10 칸": 1,
+   "quarter groups.qqq.buy10 칸": 1,
+   "brief cards.outflow.lag.q_to_filed 칸": 1,
+   "brief cards.outflow.lag.filed_to_now 칸": 1,
+   "brief cards.outflow.lag.q_to_now 칸": 1,
+   "brief by_q.2025-12-31.inflow.lag.q_to_filed 칸": 1,
+   "brief by_q.2025-12-31.inflow.lag.filed_to_now 칸": 1,
+   "brief by_q.2025-12-31.inflow.lag.q_to_now 칸": 1,
+   "brief by_q.2025-12-31.outflow.lag.q_to_filed 칸": 2,
+   "brief by_q.2025-12-31.outflow.lag.filed_to_now 칸": 2,
+   "brief by_q.2025-12-31.outflow.lag.q_to_now 칸": 2,
+   "brief by_q.2026-06-30.outflow.lag.q_to_filed 칸": 1,
+   "brief by_q.2026-06-30.outflow.lag.filed_to_now 칸": 1,
+   "brief by_q.2026-06-30.outflow.lag.q_to_now 칸": 1,
+   "brief by_q.2026-09-30.outflow.lag.q_to_filed 칸": 1,
+   "brief by_q.2026-09-30.outflow.lag.filed_to_now 칸": 1,
+   "brief by_q.2026-09-30.outflow.lag.q_to_now 칸": 1,
+   "brief dropped.buys 칸": 26,
+   "brief dropped.sells 칸": 25
+  }
+ },
+ "count": {
+  "filled": 78,
+  "na": 5093,
+  "blocked": 1305,
+  "open": 225
+ }
+}
