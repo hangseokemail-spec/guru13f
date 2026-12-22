@@ -175,13 +175,16 @@ def save_all(have):
 # ---------- 가격·수익률 ----------
 SPLIT_FIX = False   # 공식 순위는 옛 보정 그대로. 2027-02-18 분기 갱신 때 True로(명단·글을 함께 바꿈). 새 순위는 `rank --shadow`가 db/shadow/<분기>.json에만 적는다(12/22 다7)
 
+def same_split(a, b):
+    """같은 기업행사인가 — 효력일 7일 안, 배수 3% 안."""
+    return abs((date.fromisoformat(a[0]) - date.fromisoformat(b[0])).days) <= 7 and abs(a[1] / b[1] - 1) < 0.03
+
 def load_splits():
-    """selection/splits.py가 받은 분할 달력 {cusip: [[효력일, 배수], …]} — 빈 목록은 '분할 없음을 확인', 없는 CUSIP은 '모름'. man = 야후에 빠져 공시로 확인해 손으로 넣은 것(src에 주소)."""
-    try:
-        with open(os.path.join(DB, 'splits.json'), encoding='utf-8') as f:
-            return {c: v['sp'] + v.get('man', []) for c, v in json.load(f).items()}
-    except FileNotFoundError:
-        return {}
+    """selection/splits.py가 받은 분할 달력 {cusip: [[효력일, 배수], …]} — 빈 목록은 '분할 없음을 확인', 없는 CUSIP은 '모름'. man = 야후에 빠져 공시로 확인해 손으로 넣은 것(src에 주소).
+    야후가 나중에 같은 건을 넣으면 man은 버린다(두 번 곱하지 않게). 파일이 없으면 멈춘다 — 옛 방식으로 조용히 돌아가지 않게.
+    야후 배수에는 분사 보정(1.973·1.324 등)도 섞여 있다. 곱하면 '분사 몫을 모회사에 다시 넣은' 수익률이고, 받은 주식을 그대로 들고 있던 수익률과는 다르다 — 2027-02-18 전환 때 따로 검증."""
+    with open(os.path.join(DB, 'splits.json'), encoding='utf-8') as f:
+        return {c: v['sp'] + [m for m in v.get('man', []) if not any(same_split(m, x) for x in v['sp'])] for c, v in json.load(f).items()}
 
 SPLITS = [2, 3, 4, 5, 6, 8, 10, 15, 20, 25, 30, 40, 50, 1/2, 1/3, 1/4, 1/5, 1/8, 1/10, 1/15, 1/20, 1/25, 1/30, 1/40, 1/50]
 
