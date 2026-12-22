@@ -10,6 +10,8 @@
 
 쓰기:
   python3 selection/rank13f.py fetch            # SEC에서 받아 selection/db/holdings/<분기>.json.gz 저장(있는 분기는 건너뜀)
+  python3 selection/splits.py [--latest 2026-09-30]          # 분할 달력(야후) → selection/db/splits.json
+  python3 selection/rank13f.py rank --shadow                  # 분할 달력으로 고친 순위를 db/shadow/에만
   python3 selection/rank13f.py rank [--latest 2026-09-30]   # 순위·선정 → selection/db/ranks/<분기>.json, history.jsonl에 한 줄 더함
 기록은 지우지 않는다(db/ 아래는 덧붙이기만).
 """
@@ -171,6 +173,16 @@ def save_all(have):
         os.replace(qpath(p) + '.tmp', qpath(p))
 
 # ---------- 가격·수익률 ----------
+SPLIT_FIX = False   # 공식 순위는 옛 보정 그대로. 2027-02-18 분기 갱신 때 True로(명단·글을 함께 바꿈). 새 순위는 `rank --shadow`가 db/shadow/<분기>.json에만 적는다(12/22 다7)
+
+def load_splits():
+    """selection/splits.py가 받은 분할 달력 {cusip: [[효력일, 배수], …]} — 빈 목록은 '분할 없음을 확인', 없는 CUSIP은 '모름'. man = 야후에 빠져 공시로 확인해 손으로 넣은 것(src에 주소)."""
+    try:
+        with open(os.path.join(DB, 'splits.json'), encoding='utf-8') as f:
+            return {c: v['sp'] + v.get('man', []) for c, v in json.load(f).items()}
+    except FileNotFoundError:
+        return {}
+
 SPLITS = [2, 3, 4, 5, 6, 8, 10, 15, 20, 25, 30, 40, 50, 1/2, 1/3, 1/4, 1/5, 1/8, 1/10, 1/15, 1/20, 1/25, 1/30, 1/40, 1/50]
 
 def prices(q):
@@ -195,27 +207,35 @@ def prices(q):
             by.setdefault(cus, []).append(v / s)
     return {c: stt.median(v) for c, v in by.items()}
 
-def ratios(q0, q1, p0, p1):
-    """CUSIP별 한 분기 가격 비율. 분할은 같은 공시자의 주식 수 비율로 찾아 바로잡는다."""
+def ratios(q0, q1, p0, p1, cal=None, span=None):
+    """CUSIP별 한 분기 가격 비율. 분할은 같은 공시자의 주식 수 비율로 찾아 바로잡는다.
+    cal·span(앞 분기말, 뒤 분기말)을 주면 그 사이 효력 난 분할을 배수 크기와 상관없이 모두 곱한다(2대1·3대2·한 분기 두 번). 달력에 그 분기 분할이 없으면 옛 방식."""
     out = {}
     for c in p0:
         if c not in p1 or p0[c] <= 0: continue
         r = p1[c] / p0[c]
+        hit = [k for d, k in (cal or {}).get(c, []) if span[0] < d <= span[1]]
+        if hit:
+            for k in hit: r *= k
+            if 0.05 < r < 10: out[c] = r
+            continue
         shr = [q1[f]['rows'][c][1] / q0[f]['rows'][c][1] for f in q0 if f in q1 and c in q0[f]['rows'] and c in q1[f]['rows']]
         if not (0.4 < r < 2.5) and shr:
             s = stt.median(shr)
             k = min(SPLITS, key=lambda x: abs(s / x - 1))
-            if abs(s / k - 1) < 0.03 and 0.4 < r * k < 2.5:
+            # 달력에 '분할 없음'인데 주식 수가 배수로 뛴 것 — 공시자 다섯 곳 이상의 절반이 같은 배수일 때만 분할로 본다(야후에 빠진 분할: 바이오테크네 2022-11 4대1). 둘셋이 산 것은 아님
+            sure = cal is None or c not in cal or (len(shr) >= 5 and sum(abs(x / k - 1) < 0.03 for x in shr) * 2 >= len(shr))
+            if sure and abs(s / k - 1) < 0.03 and 0.4 < r * k < 2.5:
                 r = r * k
         if 0.05 < r < 10: out[c] = r
     return out
 
-def firm_returns(periods, Q):
+def firm_returns(periods, Q, cal=None):
     """{id: {분기말: (수익률, 덮인 비중)}} — 분기 말 t 보유를 t+1까지 들고 있었을 때, 키는 t+1."""
     res = {}
     P = {p: prices(Q[p]) for p in periods}
     for a, b in zip(periods, periods[1:]):
-        R = ratios(Q[a], Q[b], P[a], P[b])
+        R = ratios(Q[a], Q[b], P[a], P[b], cal, (a, b))
         for cid, rec in Q[a].items():
             tot = sum(v for v, s, n in rec['rows'].values())
             if tot <= 0: continue
@@ -259,14 +279,15 @@ def select(windows_rank, r20=None):
         chosen.append(cid); why.setdefault(cid, []).append(f'채움: {w}분기 {ptr[w]}위')
     return chosen, why
 
-def rank(latest):
+def rank(latest, shadow=False):
+    """shadow=True면 분할 달력으로 다시 계산해 db/shadow/에만 쓴다 — 공개 명단은 history.jsonl 마지막 줄이라 공식 기록은 건드리지 않는다."""
     cands = json.load(open(os.path.join(HERE, 'candidates.json'), encoding='utf-8'))
     first = prev_q(latest, max(WINDOWS))
     periods = qends(first, latest)
     Q = {p: load_q(p) for p in periods}
     miss = [p for p in periods if not Q[p]]
     if miss: sys.exit(f'모자란 분기: {miss} — 먼저 fetch')
-    fr = firm_returns(periods, Q)
+    fr = firm_returns(periods, Q, load_splits() if (shadow or SPLIT_FIX) else None)
     # 비교 기준: 모든 후보 보유를 합친 것이 아니라 SPY 분기 수익(같은 방식, SPY CUSIP 78462F103)
     spy = {}
     for a, b in zip(periods, periods[1:]):
@@ -302,6 +323,11 @@ def rank(latest):
            'rule': 'selection/RULES.md', 'windows': WINDOWS, 'candidates': len(cands),
            'eligible': {w: len(wr[w]) for w in WINDOWS}, 'spy': {p: round(v, 4) for p, v in spy.items()},
            'chosen': chosen, 'rows': rows}
+    if shadow:
+        out['rule'] += ' + 분할 달력(그림자)'
+        os.makedirs(os.path.join(DB, 'shadow'), exist_ok=True)
+        json.dump(out, open(os.path.join(DB, 'shadow', f'{latest}.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        return out
     os.makedirs(os.path.join(DB, 'ranks'), exist_ok=True)
     path = os.path.join(DB, 'ranks', f'{latest}.json')
     if os.path.exists(path):   # 지우지 않는다 — 같은 분기를 다시 돌리면 옛 판은 시각을 붙여 남긴다
@@ -319,7 +345,7 @@ if __name__ == '__main__':
     if cmd == 'fetch':
         fetch(prev_q(latest, max(WINDOWS)), latest)
     else:
-        o = rank(latest)
+        o = rank(latest, '--shadow' in sys.argv)
         for i, c in enumerate(o['chosen'], 1):
             e = next(r for r in o['rows'] if r['id'] == c)
             print(i, c, e['why'], {w: e[f'r{w}'] for w in WINDOWS})

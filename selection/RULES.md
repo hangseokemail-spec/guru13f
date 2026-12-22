@@ -35,6 +35,9 @@
 | 빠진 구루의 화면 자료 | 화면에서 빠지는 구루의 `data/firms/<id>.json`은 `db/retired/<빠진 분기>/<id>.json`으로 옮겨 남긴다 |
 - 원장(seoks-ledger)이 매일 이 저장소를 얼려 두므로(태그 `f-<날짜>`) 두 군데에 남는다.
 
+## 4-1. 분할 보정 (2026-12-22 다7 — 2027-02-18 갱신 때 켬)
+옛 보정은 가격이 0.4~2.5배 밖으로 바뀔 때만 돌아 2대1·3대2 분할을 −50%·−33% 손실로 셌다. 분기 갱신 때 `fetch` 뒤에 `python3 selection/splits.py --latest <분기>`(분할 달력)를 돌리고, 2027-02-18에 `rank13f.py`의 `SPLIT_FIX`를 True로 바꾼 뒤 `rank`를 돌린다. 명단 글도 그때 함께 바꾼다. 그전에는 `rank --shadow`(db/shadow/)로만 본다 — `rank`는 공개 명단(history.jsonl 마지막 줄)을 바로 바꾼다. 2026-09-30 그림자: 빠짐 semper·dorsey, 들어옴 thirdavenue·tiger.
+
 ## 5. 분기 갱신 때 순서
 1. `python3 selection/rank13f.py fetch --latest <새 분기말>` → `rank --latest <새 분기말>`
 2. 뽑힌 30곳으로 화면 자료(`data/`)를 다시 만든다. 새로 들어온 곳은 `profiles.json`·`names_ko.json`에 소개와 한글 이름을 더하고, 빠진 곳은 4절대로 옮긴다.
