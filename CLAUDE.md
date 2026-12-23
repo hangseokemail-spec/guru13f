@@ -24,3 +24,6 @@
   - **공용 자료실**: 그림·음악·목소리·영상은 공용 자료실(허브 `core/assets/README.md`, 드라이브 `AI/공용 자료실`, 목록 시트 「공용 자료실 목록」)에 모으고, 새로 만들기 전에 목록에서 먼저 찾는다(화면 그림은 코드라 평소 할 일 없음).
   - **모델 등급**: 모델 이름을 새로 박지 않고 허브 `core/models/roles.json` 등급(top·judge·work·fast)을 읽는다. 판정·선정 위원회는 그날의 top/judge 모델, 모델이 바뀐 뒤 첫 점검은 기록에 '모델 바뀜'(`core/models/README.md` 5절).
   - **융합 운영**(`core/fusion/README.md`, 과목 지도는 기업 서재 `core/fusion/subjects/top100.md`를 TOP100과 함께 씀): ① 분기 갱신이 끝날 때 그 '최근 발견'에 한 줄 ② 판단은 예측 한 줄로(투자 `core/calls/`) ③ 확신 80 미만이면 전략실에 묻기("확신 N — 이유, 제가 고르면 A") ④ 다른 과목에 쓸 만한 것은 `core/fusion/links.jsonl` 한 줄.
+
+## 글 말투
+- **글은 처음부터 경제지 말투로**(12/23 석스님) — 쓰기 전에 허브 `core/polish/STYLE.md`(사실은 기사체, 총평은 한 사람이 쓴 사설체), 쓴 뒤 허브 `python3 core/polish/plain.py --warn-only <파일>`에 걸린 문장은 쓴 사람이 고친다. 발행 시각은 이 검사 때문에 늦추지 않는다.
