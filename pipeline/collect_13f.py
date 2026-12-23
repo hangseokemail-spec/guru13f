@@ -116,6 +116,24 @@ def rows_from(info, filed, keep_seq=None):
     return rows
 
 
+def merge_add(base, add):
+    """추가 제출(13F-HR/A, NEW HOLDINGS)을 원본에 더한다. 이미 있는 종목은 두 번 더하지 않는다.
+
+    '새 보유 추가'라고 적고 실제로는 전체 명세를 다시 낸 것으로 보이는 공시가 있다(퍼스트이글 2026-06-30: 599억 달러가
+    1,206억 달러로 잡혀 2분기는 두 배 매수, 3분기는 절반 매도로 보였음, 2026-12-24 고침).
+    돌려주는 값: (합친 줄, 한 일)"""
+    kk = lambda r: (r["cusip"], r["putcall"], r["shtype"])
+    full = lambda r: kk(r) + (r["shares"],)
+    have = {full(r) for r in base}
+    same = sum(full(r) in have for r in add)
+    if not add or not base or same < 0.5 * len(add):
+        return base + add, "더함"
+    if len(add) >= 0.8 * len(base):
+        return add, "전체를 다시 낸 것이라 바꿈"
+    new = {kk(r) for r in add}
+    return [r for r in base if kk(r) not in new] + add, "겹친 종목만 바꿈"
+
+
 def collect():
     periods = quarter_ends()
     pset = set(periods)
@@ -152,7 +170,14 @@ def collect():
                             continue
                     if info is None:
                         continue
-                    rows += rows_from(info, x["filed"], keep)
+                    got_rows = rows_from(info, x["filed"], keep)
+                    if not rows:
+                        rows = got_rows
+                    else:
+                        n0, na = len(rows), len(got_rows)
+                        rows, did = merge_add(rows, got_rows)
+                        log.append(f"{f['id']} {per}: 추가 제출 {x['acc']} {did}(원본 {n0}줄, 추가 {na}줄, 결과 {len(rows)}줄)")
+                        print(log[-1], flush=True)
                 got[per] = dict(rows=rows, filed=base["filed"], acc=base["acc"], cik=cik)
         for per, g in sorted(got.items()):
             for r in g["rows"]:

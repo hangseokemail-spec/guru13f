@@ -5,8 +5,11 @@ stats.json에 sec="brief" 한 줄을 더하고, info.firms 각 줄에 sel(뽑힌
 
 확신 점수(한 종목·한 분기):
   구루마다 비중 변화 dw = 이번 비중 − 직전 비중(신규는 직전 0, 전량 매도는 이번 0).
-  확신 매수 = 신규 편입 3% 이상 또는 비중 +2%p 이상 늘림 / 확신 매도 = 전량 매도 직전 3% 이상 또는 비중 −2%p 이상 줄임.
-  score = Σ dw(%p, 구루 30곳 합) — 금액이 아니라 '포트에서 차지하는 무게'로 센다(1억 소액 편입 ≠ 포트 10% 매수).
+  score = Σ dw(%p, 구루 30곳 합) — 비중은 주가가 오르내려도 바뀐다. 그래서 score는 '비중 변화'라고만 부르고 매수·매도라고 쓰지 않는다.
+  산 곳·판 곳(nb·ns, buy·sell)은 주식 수로 센다: compute.py의 status가 NEW·ADD면 산 곳, SOLD·REDUCE면 판 곳(±2% 미만은 안 셈).
+    quarter.buy10·sell10의 곳 수와 같은 기준이다(2026-12-24 — 전에는 비중이 늘어난 곳을 '매수'로 세어 META가 15곳 매수·0곳 매도로 나왔음. 실제는 12곳·4곳).
+  확신 매수 = 산 곳 가운데 신규 편입 3% 이상 또는 비중 +2%p 이상 / 확신 매도 = 판 곳 가운데 전량 매도 직전 3% 이상 또는 비중 −2%p 이하.
+  usd = 순매매 금액(늘리거나 줄인 주식 수 × 분기말 주가) 전부의 합 — quarter.buy10·sell10의 금액과 같다.
 장기·단기: selection 이유가 12·20분기면 장기, 1·4분기면 단기, '채움: N분기'는 N으로 판단(둘 다면 둘 다).
 """
 import datetime as dt
@@ -75,28 +78,30 @@ def build(G, sel_dir, top100_path=None):
         p0 = periods[i - 1]
         w1, w0 = wmap(p), wmap(p0)
         c = chg[(chg["period"] == p) & (chg["firm"].isin(ids))]
-        flow = {}
-        for f, k, fl in zip(c["firm"], c["key"], c["flow"]):
-            flow[(f, k)] = float(fl)
+        act = {(f, k): (st, float(fl)) for f, k, st, fl in zip(c["firm"], c["key"], c["status"], c["flow"])}
         out = {}
-        for (f, k) in set(w1) | set(w0):
+        for (f, k) in set(w1) | set(w0) | set(act):
             if not isinstance(k, str) or is_etf(k):
                 continue
             a, b = w0.get((f, k), 0.0), w1.get((f, k), 0.0)
             dw = b - a
-            st = "NEW" if a == 0 and b > 0 else ("SOLD" if b == 0 and a > 0 else None)
-            if abs(dw) < 0.001 and st is None:
-                continue
+            st, fl = act.get((f, k), (None, 0.0))
             o = out.setdefault(k, dict(k=k, buy=[], sell=[], score=0.0, usd=0.0, strong_b=0, strong_s=0,
                                         long=0.0, short=0.0, n_long=0, n_short=0))
+            o["usd"] += fl
+            # 산 곳·판 곳 — 비중이 아니라 주식 수로 센다
+            if st in ("NEW", "ADD") and fl > 0:
+                strong = (st == "NEW" and b >= STRONG_NEW) or dw >= STRONG_DW
+                o["buy"].append([f, _r(dw * 100, 2), st, bool(strong)])
+                o["strong_b"] += bool(strong)
+            elif st in ("SOLD", "REDUCE") and fl < 0:
+                strong = (st == "SOLD" and a >= STRONG_NEW) or dw <= -STRONG_DW
+                o["sell"].append([f, _r(dw * 100, 2), st, bool(strong)])
+                o["strong_s"] += bool(strong)
+            # 비중 변화 합계(0.1%p 미만은 신규·전량 매도만 더함)
+            if abs(dw) < 0.001 and a > 0 and b > 0:
+                continue
             o["score"] += dw
-            o["usd"] += flow.get((f, k), 0.0)
-            strong = (st == "NEW" and b >= STRONG_NEW) or (dw >= STRONG_DW) if dw > 0 else \
-                     (st == "SOLD" and a >= STRONG_NEW) or (dw <= -STRONG_DW)
-            side = "buy" if dw > 0 else "sell"
-            o[side].append([f, _r(dw * 100, 2), st or ("ADD" if dw > 0 else "REDUCE"), bool(strong)])
-            if strong:
-                o["strong_b" if dw > 0 else "strong_s"] += 1
             if "long" in hz[f]:
                 o["long"] += dw
                 o["n_long"] += 1
@@ -148,17 +153,17 @@ def build(G, sel_dir, top100_path=None):
     vals = list(cur.values())
     inflow = sorted([o for o in vals if o["score"] > 0], key=lambda o: (-o["score"], o["k"]))[:10]
     outflow = sorted([o for o in vals if o["score"] < 0], key=lambda o: (o["score"], o["k"]))[:10]
-    # 갈린 곳: 산 곳·판 곳이 모두 3곳 이상 — 양쪽 머릿수가 고를수록, 양쪽 무게(비중 변화 합)가 클수록 위
+    # 갈린 곳: 산 곳·판 곳이 모두 3곳 이상 — 적은 쪽 머릿수가 많을수록, 양쪽 무게(비중 변화 크기 합)가 클수록 위
     split = [o for o in vals if len(o["buy"]) >= 3 and len(o["sell"]) >= 3]
     split = sorted(split, key=lambda o: (-min(len(o["buy"]), len(o["sell"])),
-                                         -min(sum(r[1] or 0 for r in o["buy"]), -sum(r[1] or 0 for r in o["sell"])), o["k"]))[:10]
+                                         -min(sum(abs(r[1] or 0) for r in o["buy"]), sum(abs(r[1] or 0) for r in o["sell"])), o["k"]))[:10]
     cards = dict(
         inflow=[row(o, latest, fm) for o in inflow],
         outflow=[row(o, latest, fm) for o in outflow],
         split=[row(o, latest, fm) for o in split],
     )
 
-    # 분기별 확신 매수 상위(화면 분기 선택용, 각 10) — 최근 4분기만
+    # 분기별 비중 변화 상위(화면 분기 선택용, 각 10) — 최근 4분기만
     by_q = {}
     for p in disp[-4:]:
         cv = conviction(p)
@@ -167,7 +172,7 @@ def build(G, sel_dir, top100_path=None):
         s = sorted([o for o in cv.values() if o["score"] < 0], key=lambda o: (o["score"], o["k"]))[:10]
         by_q[p] = dict(filed=fq, inflow=[row(o, p, fq) for o in b], outflow=[row(o, p, fq) for o in s])
 
-    # ⑦ 채점: 직전 분기 확신 매수 10종목(공개일에 샀다면) vs SPY, 오늘까지
+    # ⑦ 채점: 직전 분기 비중 증가 상위 10종목(공개일에 샀다면) vs SPY, 오늘까지
     score = None
     if pidx[latest] >= 1:
         pp = periods[pidx[latest] - 1]

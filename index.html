@@ -340,7 +340,7 @@ window.addEventListener("hashchange", ()=>route());
 // ---------- 한눈에 보기
 
 // ---------- 전달 방식 개편(2026-12-08 석스님 "전달하는 메세지를 좀 더 잘 전달할 수 있도록") — stats.json sec="brief"(코드 계산)
-const APPV = "v2.0";
+const APPV = "v2.1";
 function BR(){ return S.stats && S.stats.brief ? S.stats.brief : null; }
 function in100(k){ const b = BR(); return !!(b && arr(b.top100).includes(k)); }
 function t100(k){ return in100(k) ? el("a",{class:"chip go",href:`/top100/#co-${encodeURIComponent(k)}`,onclick:e=>e.stopPropagation(),text:"TOP100 기업 분석 ›"}) : null; }
@@ -352,7 +352,7 @@ function evRow(r, side){
   return row({cls:"evr", title:[el("span",{class:"tk",text:tkLabel(r.k)}), agreeBadge(r.agree)], sub: koN(r.k, r.n) || " ",
     sub2: [el("span",{class:"num"}, `${r.nb}곳 매수 · ${r.ns}곳 매도`), " · ", el("b",{class:signCls(r.usd)},usdS(r.usd)+" 달러"),
       ok(lag.filed_to_now) ? [" · 공개 뒤 ", el("b",{class:signCls(lag.filed_to_now),text:pct(lag.filed_to_now,0,true)})] : null],
-    trail: (r.score>0?"+":"")+num(r.score,1)+"%p", trailCls: side, trailSub: (side==="up"?r.cb:r.cs) ? `확신 ${side==="up"?r.cb:r.cs}곳` : "확신 0곳",
+    trail: (r.score>0?"+":"")+num(r.score,1)+"%p", trailCls: signCls(r.score), trailSub: `확신 ${side==="up"?r.cb:side==="down"?r.cs:r.cb+r.cs}곳`,
     onclick: ()=>openStock(r.k)});
 }
 function evCard(title, cls, lead, list, side, note){
@@ -367,15 +367,15 @@ function briefSection(){
   const sum = S.q===b.p ? S.stats.info.summary : null;
   const ln = B.lines || {};
   const cards = el("div",{class:"ggrid"},
-    evCard("돈이 들어간 곳", "up", ln.inflow || null, B.inflow, "up"),
-    evCard("돈이 빠진 곳", "down", ln.outflow || null, B.outflow, "down"),
-    B.split ? evCard("갈린 곳", "", ln.split || null, B.split, "up", "같은 종목을 어떤 구루는 늘리고 어떤 구루는 줄였어요. 오른쪽 숫자는 비중 변화 합계예요.") : null);
+    evCard("비중이 늘어난 종목", "up", ln.inflow || null, B.inflow, "up"),
+    evCard("비중이 줄어든 종목", "down", ln.outflow || null, B.outflow, "down"),
+    B.split ? evCard("갈린 곳", "", ln.split || null, B.split, "split", "산 구루와 판 구루가 각각 3곳 이상인 종목이에요. 오른쪽 숫자는 비중 변화 합계예요.") : null);
   const ax = S.q===b.p ? arr(b.axes) : [];
   return el("section",{class:"sec"},
     el("div",{class:"sh"}, el("h2",{text:"큰돈의 움직임에서 무엇이 보이나"}), sum ? el("p",{class:"lead",style:"font-weight:var(--fw-bold)",text:sum}) : null,
-      el("p",{class:"desc",text:`구루 ${NF()}곳의 포트폴리오 비중 변화로 집계했어요. 1억 달러짜리 작은 편입과 포트폴리오의 10%를 담은 확신 매수를 똑같이 한 표로 치지 않아요.`})),
+      el("p",{class:"desc",text:`구루 ${NF()}곳의 포트폴리오에서 비중이 많이 바뀐 순서예요. 비중은 주가가 올라도 늘어나요. 그래서 실제로 주식을 사고판 구루가 몇 곳인지 함께 적었어요.`})),
     cards,
-    el("p",{class:"cap",text:`오른쪽 %p = 구루마다 비중이 바뀐 폭을 더한 값 · 확신 = 신규 편입 ${pct(b.rule.strong_new,0)} 이상 또는 비중 ${pp(b.rule.strong_dw,0)} 이상 바꾼 곳 · 공개 뒤 = 공시가 모인 날(${B.filed||"–"})부터 ${b.today}까지 주가 변화(사실만, 의견 아님) · 양쪽 동의/엇갈림 = 장기 강자와 단기 강자가 같은 쪽인지`}),
+    el("p",{class:"cap",text:`오른쪽 %p = 구루마다 비중이 바뀐 폭을 더한 값 · 매수·매도 = 주식 수를 2% 넘게 늘리거나 줄인 곳 · 달러 = 산 금액에서 판 금액을 뺀 값 · 확신 = 실제로 사거나 판 곳 가운데 ${pct(b.rule.strong_new,0)} 이상 새로 담았거나(전부 팔았거나) 비중이 ${num(b.rule.strong_dw*100,0)}%p 이상 바뀐 곳 · 공개 뒤 = 공시가 모인 날(${B.filed||"–"})부터 ${b.today}까지 주가 변화(사실만, 의견 아님) · 양쪽 동의/엇갈림 = 장기 강자와 단기 강자의 비중이 같은 쪽으로 움직였는지`}),
     ax.length ? el("div",{class:"v t1"}, el("b",{class:"sub",text:"우리 세 축의 비중 (30곳 평균)"}),
       el("div",{class:"stats"}, ax.map(a=>stat(a.label, pct(a.now,1), [el("b",{class:signCls(a.d),text:pp(a.d,1)})," 직전 분기 대비"], "", `1% 넘게 보유한 곳 ${a.holders}곳`)))) : null);
 }
@@ -383,7 +383,7 @@ function scoreSection(){
   const b = BR(); if (!b || !b.score || S.group!=="all") return null;
   const c = b.score;
   return foldCard("이 화면을 얼마나 믿을 수 있나 — 지난 분기 채점",
-    [`${qLong(c.p)} 확신 매수 상위 ${c.n}종목을 공시가 모인 ${c.filed}에 샀다면 ${c.to}까지 평균 `, el("b",{class:signCls(c.avg),text:pct(c.avg,1,true)}), `, 같은 기간 S&P500은 `, el("b",{class:signCls(c.spy),text:pct(c.spy,1,true)}), `예요. S&P500보다 수익률이 높은 종목 ${c.hit}개.`],
+    [`${qLong(c.p)} 비중이 가장 많이 늘어난 ${c.n}종목을 공시가 모인 ${c.filed}에 샀다면 ${c.to}까지 평균 `, el("b",{class:signCls(c.avg),text:pct(c.avg,1,true)}), `, 같은 기간 S&P500은 `, el("b",{class:signCls(c.spy),text:pct(c.spy,1,true)}), `예요. S&P500보다 수익률이 높은 종목 ${c.hit}개.`],
     bx=>bx.append(table([{h:"종목", f:r=>stockCell(r[0], r[1])}, {h:"비중 변화 합계", n:1, f:r=>(r[2]>0?"+":"")+num(r[2],1)+"%p"}, {h:"공시 뒤 수익률", n:1, f:r=>el("b",{class:signCls(r[3]),text:pct(r[3],1,true)})}], arr(c.rows)),
       el("p",{class:"cap",text:"다음 분기에 이번 분기 목록을 같은 방식으로 채점해요. 지난 성과가 앞으로의 성과를 보장하지는 않아요."})));
 }
@@ -433,7 +433,7 @@ function tradeRows(list, side, mode, open, firm){
   return arr(list).slice(0, open ? 10 : 5).map((r,i)=>{
     const isN = mode==="new";
     const fb = mode==="firm" ? stBadge(r[2], r[4]) : null, chgB = mode==="firm" && (r[2]==="ADD"||r[2]==="REDUCE");
-    const badge = isN ? null : (mode==="firm" ? (chgB ? null : fb) : (r[7] ? el("span",{class:"badge "+(side==="up"?"new":"sold"),text:side==="up"?"신규":"전량"}) : null));
+    const badge = isN ? null : (mode==="firm" ? (chgB ? null : fb) : (r[7] ? el("span",{class:"badge "+(side==="up"?"new":"sold"),text:(side==="up"?"신규 ":"전량 ")+r[7]+"곳"}) : null));
     const ret = mode==="firm" ? r[8] : r[8];
     const firms = isN ? arr(r[3]) : (mode==="firm" ? [] : arr(r[6]));
     const nm = koN(r[0], r[1]);
@@ -473,7 +473,7 @@ function flowSection(G){
         `13F에는 산 가격이 안 나와요. 그래서 '그 분기(3개월) 평균 주가에 샀다'고 가정하고 현재 주가(${S.stats.info.price_asof})까지의 수익률을 냈어요.`,
         "판 종목의 숫자는 '판 뒤 주가 변화'예요. +면 팔고 나서 올랐고(아쉬운 매도), −면 팔고 나서 내렸어요(잘 판 매도).",
         "최신 분기는 공시된 지 얼마 안 돼 기간이 짧아요. 분기를 과거로 바꾸면 더 긴 결과를 볼 수 있어요."]),
-      el("p",{class:"cap",text:"ETF·채권 ETF는 뺐어요 · N곳 = 산(판) 구루 수"}));
+      el("p",{class:"cap",text:"ETF·채권 ETF는 뺐어요 · N곳 = 산(판) 구루 수"+(m==="cnt" ? " · 포트폴리오의 0.25%가 안 되는 작은 매매는 세지 않았어요" : "")}));
   };
   draw();
   return sec;
@@ -1003,7 +1003,7 @@ function renderDeep(){
       const drawSS = () => { const s = styles.find(x=>x.style===cur());
         put(chipsBox, selChips(styles.map(x=>[x.style,x.style]), cur(), k=>{ S.curStyle = k; drawSS(); }));
         put(ssWrap, sectorHeat(st.info.periods, s.rows), el("p",{class:"cap",text:"포함: "+[...s.firms].sort(byRank).map(fShort).join(", ")+" · 구루별 업종 비중의 단순 평균 (주식만, 옵션 제외) · 옆으로 밀어서 보세요"})); };
-      b.append(el("p",{class:"sub",text:"칸이 진할수록 비중이 커요. 가로로 읽으면 그 업종으로 돈이 들어오고 나간 흐름이 보여요."}), chipsBox, ssWrap);
+      b.append(el("p",{class:"sub",text:"칸이 진할수록 비중이 커요. 가로로 읽으면 그 업종의 비중이 분기마다 어떻게 바뀌었는지 보여요. 주가 변화도 섞여 있어요."}), chipsBox, ssWrap);
       drawSS();
     }) : null,
     st.options ? foldCard("옵션 포지션", op ? ["옵션을 가장 크게 신고한 곳은 ", FL(op[0]), J(fShort(op[0]),"이에요.","예요.")] : null, b=>{
@@ -1265,7 +1265,7 @@ document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeSheet(); });
   }
 })();
 </script>
-<div style="text-align:center;font-size:12px;color:var(--muted);padding:8px 0 24px">구루들의 13F · <span id="appv">v2.0</span></div>
+<div style="text-align:center;font-size:12px;color:var(--muted);padding:8px 0 24px">구루들의 13F · <span id="appv">v2.1</span></div>
 <!-- 글자 맞춤(양쪽 정렬 + 줄마다 글자 사이 고르게) — 공용 core/ui/textfit.js, 지우지 마세요 -->
 <script src="/core/ui/textfit.js?v=5" data-all defer></script>
 </body>
