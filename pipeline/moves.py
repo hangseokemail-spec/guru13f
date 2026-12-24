@@ -6,12 +6,59 @@ data/stocks.json(구루별 비중 h, 매매 상태 a)과 stats.json의 묶음만
 - 비중 변화 합계(%p)는 extras.conviction의 score와 같은 셈. 주가 변화가 섞인다.
 - 순서: 움직인 곳(늘린 곳 + 줄인 곳)이 많은 순, 같으면 비중 변화가 큰 순. 화면은 앞 13종목을 순증 순으로 세운다.
 """
+import gzip
 import json
 import os
 import sys
 
 KEEP = 40      # 분기·묶음마다 남길 종목 수(첫 화면 13 + 눌러서 보는 나머지)
 MIN_MOVES = 3  # 움직인 곳이 이보다 적은 종목은 뺌
+# 한 회사로 합쳐 세는 주식 종류: 남길 티커 → (합칠 티커, 두 종류의 CUSIP). 같은 구루는 한 번만 센다(석스님 화면, 12/24)
+PAIRS = {"GOOGL": ("GOOG", ("02079K305", "02079K107"))}
+
+
+def status(a, b):
+    """주식 수 a → b의 상태. 2% 넘게 변해야 늘림·줄임"""
+    if not a and not b:
+        return "."
+    if not a:
+        return "N"
+    if not b:
+        return "S"
+    return "A" if b / a > 1.02 else "R" if b / a < 0.98 else "="
+
+
+def merge_pairs(stocks, periods, hold_dir):
+    """PAIRS의 두 종류를 한 줄로. 한 종류만 가진 분기는 그 상태를, 둘 다 가진 분기는 주식 수를 더해 다시 판정한다."""
+    by = {r["k"]: r for r in stocks}
+    cache = {}
+
+    def shares(p, f, cusips):
+        if p not in cache:
+            with gzip.open(os.path.join(hold_dir, p + ".json.gz"), "rt", encoding="utf-8") as fp:
+                cache[p] = json.load(fp)
+        rows = (cache[p].get(f) or {}).get("rows", {})
+        return sum((rows.get(c) or [0, 0])[1] for c in cusips)
+
+    for k, (k2, cusips) in PAIRS.items():
+        if k not in by or k2 not in by:
+            continue
+        x, y = by[k], by[k2]
+        n = len(periods)
+        h, a = {}, {}
+        for f in set(x["h"]) | set(y["h"]):
+            h[f] = [(u or 0) + (v or 0) for u, v in zip(x["h"].get(f) or [0] * n, y["h"].get(f) or [0] * n)]
+        for f in set(x["a"]) | set(y["a"]):
+            s = ""
+            for i in range(n):
+                c, d = (r["a"].get(f, "." * n)[i] for r in (x, y))
+                if c == "." or d == "." or i == 0:
+                    s += d if c == "." else c
+                else:
+                    s += status(shares(periods[i - 1], f, cusips), shares(periods[i], f, cusips))
+            a[f] = s
+        stocks = [r for r in stocks if r["k"] not in (k, k2)] + [dict(x, h=h, a=a, pair=k2)]
+    return stocks
 
 
 def rows_for(stocks, i, ids):
@@ -32,7 +79,7 @@ def rows_for(stocks, i, ids):
                 continue
             score += w1 - w0
         if up + dn >= MIN_MOVES:
-            out.append([r["k"], r["n"], up, dn, round(score, 2)])
+            out.append([r["k"], r["n"], up, dn, round(score, 2)] + ([r["pair"]] if r.get("pair") else []))
     out.sort(key=lambda x: (-(x[2] + x[3]), -abs(x[4]), x[0]))
     return out[:KEEP]
 
@@ -58,13 +105,14 @@ def add(data_dir, axes):
     path = os.path.join(data_dir, "stats.json")
     stats = [r for r in json.load(open(path, encoding="utf-8")) if r.get("sec") != "moves"]
     info = next(r for r in stats if r["sec"] == "info")
+    merged = merge_pairs(stocks, info["periods"], os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "selection", "db", "holdings"))
     pens = {"nps", "cppib"}
     groups = {"all": [f["id"] for f in info["firms"] if f["id"] not in pens]}
     groups.update({g: v for g, v in (info.get("groups") or {}).items() if v})
     q = {}
     for i, p in enumerate(info["periods"]):
         if i:
-            q[p] = {g: dict(rows=rows_for(stocks, i, ids), axes=axes_for(stocks, i, ids, axes)) for g, ids in groups.items()}
+            q[p] = {g: dict(rows=rows_for(merged, i, ids), axes=axes_for(stocks, i, ids, axes)) for g, ids in groups.items()}
     stats.append(dict(sec="moves", q=q))
     with open(path, "w", encoding="utf-8") as fp:
         fp.write("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in stats) + "\n]\n")

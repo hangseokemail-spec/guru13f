@@ -34,6 +34,7 @@ button.wr,.sk{cursor:pointer}
 @media (max-width:1199px){.hh h1{font-size:28px;line-height:36px}.gseg button{padding:0 12px;font-size:14px}.mv{grid-template-columns:128px minmax(0,1fr) minmax(0,1fr) 104px}.hg .card{padding:16px 18px}.wr{grid-template-columns:120px minmax(0,1fr) 44px}.axs{gap:8px}.axs span{font-size:13px;letter-spacing:-.04em;white-space:nowrap}}
 @media (max-width:899px){.hh{grid-template-columns:minmax(0,1fr)}.hh h1{font-size:26px;line-height:34px}.hh h1,.hq,.gseg{grid-column:1;grid-row:auto;justify-self:stretch}.hq select{width:100%}.gseg button{flex:1 1 auto;white-space:normal;padding:4px 6px}.hg{grid-template-columns:minmax(0,1fr);min-height:0}}
 @media (max-width:599px){.hh h1{font-size:24px;line-height:32px}.hh .hsub{font-size:14px}.hg .card{padding:16px}.mv{grid-template-columns:102px minmax(0,1fr) minmax(0,1fr) 78px}.mn{padding:0}.mn b{font-size:14px;line-height:19px}.mt{font-size:13px;letter-spacing:-.02em}.mh{height:auto;padding:4px 0}.mh,.mh .mt{font-size:13px;white-space:normal;line-height:17px}.mv i{height:22px}.mv em{font-size:15px;min-width:18px}.ms,.mb{gap:4px}.ms em:last-child{margin-right:4px}.mb em:first-child{margin-left:4px}}
+@media (min-width:900px) and (max-height:930px){.hg .card{padding-top:13px;padding-bottom:12px}.hr{gap:14px}}
 </style>
 </head>
 <body>
@@ -439,10 +440,12 @@ function droppedFold(){
 const MAIN_N = 13;
 function MV(){ const m = S.stats.moves, q = m && m.q && m.q[S.q]; return (q && q[S.group]) || null; }
 function nameOf(k, en){ const r = S.ko[k]; return (r && r.ko) || koN(k, en) || tkLabel(k); }
+// r[5] = 합쳐 센 다른 주식 종류(알파벳 A+C). 이름에서 A를 떼고 티커를 둘 다 적는다
+function rName(r){ const n = nameOf(r[0], r[1]); return r[5] ? n.replace(/ [AC]$/,"") : n; }
 function byNet(a, b){ return (b[2]-b[3])-(a[2]-a[3]) || b[4]-a[4]; }
 function homeTitle(rows){
   if (!rows.length) return "구루들의 움직임";
-  const a = rows[0], z = rows[rows.length-1], sh = r => nameOf(r[0], r[1]).replace(/ (플랫폼스|홀딩스)$/,""), na = sh(a), nz = sh(z);
+  const a = rows[0], z = rows[rows.length-1], sh = r => rName(r).replace(/ (플랫폼스|홀딩스)$/,""), na = sh(a), nz = sh(z);
   const A = a[2]>a[3] ? `${na}${J(na,"은","는")} ${a[2]}곳이 늘` : null, Z = z[3]>z[2] ? `${nz}${J(nz,"은","는")} ${z[3]}곳이 줄` : null;
   return A && Z ? `${A}렸고, ${Z}였다` : A ? A+"렸다" : Z ? Z+"였다" : "늘린 곳과 줄인 곳이 팽팽했다";
 }
@@ -458,8 +461,8 @@ function homeHead(rows){
 function ppMark(x, d=1){ const v = Number(x.toFixed(d)); return (v>0?"▲ +":v<0?"▼ −":"") + Math.abs(v).toFixed(d) + "%p"; }
 function moveRows(rows, max){
   const w = n => (n/max*100).toFixed(1)+"%";
-  return rows.map(r=>el("button",{class:"mv",onclick:()=>openStock(r[0]),"aria-label":`${nameOf(r[0], r[1])} 줄인 곳 ${r[3]}, 늘린 곳 ${r[2]}, 비중 변화 합계 ${pp(r[4]/100)}`},
-    el("span",{class:"mn"}, el("b",{text:nameOf(r[0], r[1])}), el("small",{text:tkLabel(r[0])})),
+  return rows.map(r=>el("button",{class:"mv",onclick:()=>openStock(r[0]),"aria-label":`${rName(r)} 줄인 곳 ${r[3]}, 늘린 곳 ${r[2]}, 비중 변화 합계 ${pp(r[4]/100)}`},
+    el("span",{class:"mn"}, el("b",{text:rName(r)}), el("small",{text:tkLabel(r[0])+(r[5]?" · "+r[5]:"")})),
     el("span",{class:"ms"}, el("em",{text:String(r[3])}), r[3] ? el("i",{style:"width:"+w(r[3])}) : null),
     el("span",{class:"mb"}, r[2] ? el("i",{style:"width:"+w(r[2])}) : null, el("em",{text:String(r[2])})),
     el("span",{class:"mt "+signCls(r[4]),text:ppMark(r[4])})));
@@ -1268,7 +1271,8 @@ async function openStock(k, focusFirm){
   let sel = focusFirm && s.h[focusFirm] ? focusFirm : (holdNow[0] || [...holders].sort((a,b)=>Math.max(...s.h[b])-Math.max(...s.h[a]))[0]);
   const chartBox = el("div",{class:"v"}), chipBox = el("div");
   const drawChips = () => put(chipBox, selChips(holders.map(f=>[f, `${rankOf(f)}. ${fShort(f)}`]), sel, f=>{ sel = f; drawChart(); drawChips(); }));
-  blocks.push(section({title:"구루들은 지금", lead:[`구루 ${NG()}곳 중 `, el("b",{text:`${holdNow.length}곳`}), "이 들고 있어요.", bought||sold ? ` 이번 분기에 ${bought}곳이 사고 ${sold}곳이 팔았어요.` : ""]},
+  const mvL = S.stats.moves && S.stats.moves.q[S.stats.info.latest], both = mvL ? mvL.all.rows.find(r=>r[5] && (r[0]===k || r[5]===k)) : null;
+  blocks.push(section({title:"구루들은 지금", lead:[`구루 ${NG()}곳 중 `, el("b",{text:`${holdNow.length}곳`}), "이 들고 있어요.", bought||sold ? ` 이번 분기에 ${bought}곳이 사고 ${sold}곳이 팔았어요.` : "", both ? ` A주(GOOGL)와 C주(GOOG)를 합쳐 세면 ${both[2]}곳이 늘리고 ${both[3]}곳이 줄였어요.` : ""]},
     holdNow.length ? el("div",{class:"chips"}, holdNow.map(f=>goChip(fShort(f), ()=>{ sel = f; drawChips(); drawChart(); chartBox.scrollIntoView({block:"nearest"}); }))) : null,
     el("p",{class:"cap",text:`${qLong(periods[L])} 말 기준 · 연기금 제외 · 이름을 누르면 아래 차트에 그 구루가 사고판 때가 나와요.`})));
   // 3 숫자로 보는 회사
