@@ -892,6 +892,9 @@ for k in sorted(stock_keys):
         acts[f2] = "".join(x or "." for x in arr)
     srecs.append(dict(k=k, n=name_of.get(k, k), s=sector_of.get(k, "미분류"), px=k in col, h=hold, a=acts))
 write_records(os.path.join(DATA, "stocks.json"), srecs)
+import moves
+from extras import AXES
+moves.add(DATA, AXES)   # 첫 화면 자료(sec="moves")
 
 wk_idx = [i for i in pd.Series(np.arange(len(T)), index=T).resample("W-FRI").last().dropna().astype(int)]
 wk_idx = [i for i in wk_idx if i >= tix(pd.Timestamp(disp[0]) - pd.Timedelta(days=60))]
