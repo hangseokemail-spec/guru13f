@@ -406,7 +406,7 @@ function briefSection(){
       el("p",{class:"desc",text:`구루 ${NF()}곳의 포트폴리오에서 비중이 많이 바뀐 순서예요. 비중은 주가가 올라도 늘어나요. 그래서 실제로 주식을 사고판 구루가 몇 곳인지 함께 적었어요.`})),
     cards,
     el("p",{class:"cap",text:`오른쪽 %p = 구루마다 비중이 바뀐 폭을 더한 값 · 늘린 곳·줄인 곳 = 주식 수를 2% 넘게 늘리거나 줄인 구루 수 · 달러 = 산 금액에서 판 금액을 뺀 값 · 확신 = 실제로 사거나 판 곳 가운데 ${pct(b.rule.strong_new,0)} 이상 새로 담았거나(전부 팔았거나) 비중이 ${num(b.rule.strong_dw*100,0)}%p 이상 바뀐 곳 · 공개 뒤 = 공시가 모인 날(${B.filed||"–"})부터 ${b.today}까지 주가 변화(사실만, 의견 아님) · 양쪽 동의/엇갈림 = 장기 강자와 단기 강자의 비중이 같은 쪽으로 움직였는지`}),
-    ax.length ? el("div",{class:"v t1"}, el("b",{class:"sub",text:"우리 세 축의 비중 (30곳 평균)"}),
+    ax.length ? el("div",{class:"v t1"}, el("b",{class:"sub",text:"AI 인프라·반도체·사이버보안 비중 (30곳 평균)"}),
       el("div",{class:"stats"}, ax.map(a=>stat(a.label, pct(a.now,1), [el("b",{class:signCls(a.d),text:pp(a.d,1)})," 직전 분기 대비"], "", `1% 넘게 보유한 곳 ${a.holders}곳`)))) : null);
 }
 function scoreSection(){
@@ -842,7 +842,7 @@ async function renderFirm(id){
       ], [...qq].reverse()));
       barChart(cx, qq.map(r=>qLabel(nextQ(r.p))+(r.partial?"*":"")), [{label:"매매 효과", data:qq.map(r=>r.effect), backgroundColor:qq.map(r=>(r.effect||0)>=0?css("--up"):css("--down"))}], x=>MINUS((x>0?"+":"")+(x*100).toFixed(1)+"%p"));
       b.append(el("div",{class:"stats"},
-        stat("매매 효과 (3년 누적)", pct(m.trade_effect,1,true), `분기 중 ${pct(m.trade_win,0)}가 플러스`, signCls(m.trade_effect)),
+        stat("매매 효과 (3년 누적)", pct(m.trade_effect,1,true), `매매로 수익을 더한 분기 비율 ${pct(m.trade_win,0)}`, signCls(m.trade_effect)),
         stat("시장과 닮은 정도 (상관)", num(m.corr), `시장 민감도(베타) ${num(m.beta)}`),
         stat("변동성 (연)", pct(m.vol,0), "1년 수익률의 변동 폭"),
         stat("최대 낙폭", pct(m.mdd), "3년 중 고점 대비 최대 하락")));
@@ -1024,7 +1024,7 @@ function renderDeep(){
   const ssTop = ss ? Object.entries(ss.rows[ss.rows.length-1]||{}).filter(([k])=>k!=="미분류"&&k!=="ETF").sort((a,b)=>b[1]-a[1])[0] : null;
   const op = st.options ? arr(st.options.rows)[0] : null;
   const cards = [
-    foldCard("성과·성향 한 표로 보기", r1 ? ["수익률 1위 ", FL(r1.id), calm ? [", 변동 폭이 가장 작은 곳은 ", FL(calm.id), J(fShort(calm.id),"이에요.","예요.")] : "예요."] : null, b=>{
+    foldCard("성과·성향 한 표로 보기", r1 ? ["수익률 1위 ", FL(r1.id), calm ? [", 시장 민감도(베타)가 가장 낮은 곳은 ", FL(calm.id), J(fShort(calm.id),"이에요.","예요.")] : "예요."] : null, b=>{
       const box = el("div");
       const draw = () => {
         const sorted = [...rows].sort((a,b)=>{ const x=a[S.sortKey], y=b[S.sortKey]; if (x==null) return 1; if (y==null) return -1; return (typeof x==="string"? x.localeCompare(y) : x-y) * (S.sortAsc?1:-1); });
