@@ -263,7 +263,7 @@ def norm_tk(cu, tk):
     return re.sub(r"(XXXX|ZZZZ)$", "", tk(cu)) or cu   # FTD의 옛 CUSIP 표기(XOMXXXX → XOM), compute.norm_t와 같음
 
 
-KS = [1] + [x for k in (1.5, 2, 3, 4, 5, 6, 7, 8, 10, 15, 20, 25, 30, 40, 50) for x in (k, 1 / k)]
+KS = [1] + [x for k in (2, 3, 4, 5, 6, 7, 8, 10, 15, 20, 25, 30, 40, 50) for x in (k, 1 / k)]
 
 
 def moved_k(H0, H1, k_of, tk):
@@ -292,12 +292,12 @@ def moved_k(H0, H1, k_of, tk):
             for cu, k in cal.items():
                 out[cu] = k if m is None or len(pair) < 3 or abs(np.log(m / k)) < abs(np.log(m)) else 1.0
             continue
-        k = min(KS, key=lambda q: abs(np.log(m / q))) if pair else None
-        r = np.median([(b[0] / b[1]) / (a[0] / a[1]) for a, b in pair]) if pair else None
-        if pair and 0.75 < m < 1.33 and 0.7 < r < 1.4:   # 주식 수도 가격도 큰 변화가 없으면 번호만 바뀐 것(테바)
-            k, good = 1.0, True
-        else:
-            good = k is not None and abs(m / k - 1) < 0.06 and 0.55 < r * k < 1.8
+        # 번호가 바뀐 회사: 사고판 곳이 섞여 있으니 가운데 값이 아니라 같은 배수로 모인 곳의 수로 정한다
+        sh = [b[1] / a[1] for a, b in pair]
+        votes = {q: sum(abs(x / q - 1) < 0.04 for x in sh) for q in KS}
+        k = max(KS, key=lambda q: (votes[q], q == 1))
+        r = np.median([(b[0] / b[1]) / (a[0] / a[1]) for a, b in pair]) if pair else 0
+        good = votes[k] > 0 and 0.55 < r * k < 1.8
         out.update({cu: float(k) if good else None for cu in x["cu"]})
     return out
 
