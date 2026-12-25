@@ -68,7 +68,7 @@ ok(not set(F['hold']) & set(OKL), '확인 못 한 종목은 목록에 없음')
 # 화면의 '빠진 유명 구루' 매수·매도(pipeline/extras.py)
 try:
     sys.path.insert(0, os.path.join(R.HERE, '..', 'pipeline'))
-    from extras import split_k, trades
+    from extras import moved_k, split_k, trades
 except ImportError as e:   # numpy가 없는 자리
     print('건너뜀(extras):', e)
 else:
@@ -84,5 +84,29 @@ else:
     with tempfile.TemporaryDirectory() as d:
         os.makedirs(os.path.join(d, 'db'))
         json.dump({'X': {'sp': [['2026-06-30', 2], ['2026-07-01', 3], ['2026-10-01', 5]]}}, open(os.path.join(d, 'db', 'splits.json'), 'w'))
-        ok(split_k(d, '2026-06-30', '2026-09-30') == {'X': 3.0} and split_k(os.path.join(d, '없음'), 'a', 'b') == {}, '그 분기에 난 분할만, 달력이 없으면 보정 없음')
+        ok(split_k(d, '2026-06-30', '2026-09-30') == {'X': 3.0}, '그 분기에 난 분할만')
+        try:
+            split_k(os.path.join(d, '없음'), 'a', 'b')
+            ok(False, '달력을 못 읽으면 멈춤')
+        except RuntimeError:
+            ok(True, '달력을 못 읽으면 멈춤')
+    # 분사는 주식 수에 곱하지 않고, 번호가 바뀐 병합은 주식 수와 가격으로 배수를 찾는다(실제 13F 자료)
+    def flow(p, who, t, m):
+        a = R.prev_q(p, 1)
+        A, B = R.load_q(a), R.load_q(p)
+        kk = moved_k(A, B, split_k(R.HERE, a, p), lambda c: m.get(c, c))
+        r = {x[0]: x for x in trades(A[who]['rows'], B[who]['rows'], kk, lambda c: m.get(c, c), {})}
+        return r.get(t)
+    hon = flow('2026-06-30', 'nps', 'HON', {'438516106': 'HON', '438516205': 'HON'})
+    ok(hon is None, f'국민연금 하니웰: 2대1 병합과 분사가 겹쳐 배수를 정하지 못하니 판 것으로 싣지 않음 {hon}')
+    teva = flow('2026-09-30', 'nps', 'TEVA', {'881624209': 'TEVA', 'M8769Q102': 'TEVA'})
+    ok(teva is not None and teva[3] == '', f'국민연금 테바: 번호만 바뀐 회사는 그대로 싣고 새로 산 것으로 보지 않음 {teva}')
+    att = flow('2022-06-30', 'nps', '00206R102', {})
+    ok(att and att[2] > 0, f'국민연금 AT&T 2022년 2분기: 분사를 판 것으로 보지 않음 {att}')
+    dell = flow('2021-12-31', 'nps', '24703L202', {})
+    ok(dell and dell[2] > 0, f'국민연금 델 2021년 4분기: 분사를 판 것으로 보지 않음 {dell}')
+    H = [{f: {'rows': {c: [v, n, 'x']}} for f in 'abc'} for c, v, n in (('O', 1000, 100), ('N', 1000, 61))]
+    kk = moved_k(*H, {}, lambda c: 'T')
+    ok(kk == {'O': None} and trades(H[0]['a']['rows'], H[1]['a']['rows'], kk, lambda c: 'T', {}) == [], '배수를 정하지 못하면 싣지 않음')
+ok(S.judge(1.021, 1.0) == 'bad' and S.judge(1.021, 1.021) == 'ok' and R.SPLIT_LIST is False, '작은 배수도 가르고, 순위 목록은 2월까지 꺼 둠')
 print(f'분할 시험 {n}개 통과')

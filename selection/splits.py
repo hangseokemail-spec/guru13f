@@ -115,7 +115,8 @@ def implied(px, a, b, raw):
 
 
 def judge(k, imp, tol=0.04):
-    """달력 배수 k와 실제 배수 imp가 맞으면 'ok', 어긋나면 'bad', 종가가 없으면 'hold'."""
+    """달력 배수 k와 실제 배수 imp가 맞으면 'ok', 어긋나면 'bad', 종가가 없으면 'hold'. 배수가 1에 가까우면 허용 폭도 좁힌다(1.02배를 4%로 재면 분할이 없어도 맞다고 나온다)."""
+    tol = min(tol, abs(k - 1) / 3) if k != 1 else tol
     return 'hold' if imp is None else 'ok' if abs(imp / k - 1) < tol else 'bad'
 
 

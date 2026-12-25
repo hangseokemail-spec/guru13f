@@ -176,7 +176,8 @@ def save_all(have):
 # ---------- 가격·수익률 ----------
 SPLIT_FIX = False   # 공식 순위는 옛 보정 그대로. 2027-02-18 분기 갱신 때 True로(명단·글을 함께 바꿈). 새 순위는 `rank --shadow`가 db/shadow/<분기>.json에만 적는다(12/22 다7)
 
-SPLIT_LIST = True   # 달력 전체(SPLIT_FIX)를 켜기 전까지 쓰는 목록 방식(12/25): 13F 값과 야후 주가가 같은 배수를 가리킨 종목만 db/splits_ok.json대로 바로잡고, 나머지는 옛 보정. 이미 낸 명단은 `rank`를 다시 돌리기 전까지 그대로다
+SPLIT_LIST = False  # 2027-02-18 갱신 때 켠다. 켜 두면 누가 `rank`를 돌리는 순간 공개한 30곳이 바뀐다.
+#    달력 전체(SPLIT_FIX)를 켜기 전까지 쓰는 목록 방식(12/25): 13F 값과 야후 주가가 같은 배수를 가리킨 종목만 db/splits_ok.json대로 바로잡고, 나머지는 옛 보정. 이미 낸 명단은 `rank`를 다시 돌리기 전까지 그대로다
 
 def _ok_file():
     try:
@@ -302,6 +303,8 @@ def rank(latest, shadow=False):
     Q = {p: load_q(p) for p in periods}
     miss = [p for p in periods if not Q[p]]
     if miss: sys.exit(f'모자란 분기: {miss} — 먼저 fetch')
+    if (shadow or SPLIT_FIX or SPLIT_LIST) and _ok_file().get('latest') != latest:
+        sys.exit(f'분할 확인이 {latest} 것이 아님 — 먼저 `python3 selection/splits.py --latest {latest}`와 `splits.py check --latest {latest}`')
     fr = firm_returns(periods, Q, load_splits() if (shadow or SPLIT_FIX) else load_ok() if SPLIT_LIST else None)
     # 비교 기준: 모든 후보 보유를 합친 것이 아니라 SPY 분기 수익(같은 방식, SPY CUSIP 78462F103)
     spy = {}
