@@ -216,23 +216,11 @@ def build(G, sel_dir, top100_path=None):
         H1 = json.load(gzip.open(os.path.join(hp, latest + ".json.gz")))
         H0 = json.load(gzip.open(os.path.join(hp, p0 + ".json.gz"))) if p0 else {}
         cmap = G.get("cmap", {})
+        k_of = split_k(sel_dir, p0, latest)
         for cid, c in cands.items():
             if not c.get("current20") or cid in ids:
                 continue
-            a = (H0.get(cid) or {}).get("rows", {})
-            b = (H1.get(cid) or {}).get("rows", {})
-            fl = []
-            for cu in set(a) | set(b):
-                v0, s0 = (a.get(cu) or [0, 0, ""])[:2]
-                v1, s1, nm = (b.get(cu) or [0, 0, (a.get(cu) or [0, 0, ""])[2]])[:3]
-                px = (v1 / s1) if s1 else ((v0 / s0) if s0 else 0)
-                f_ = (s1 - s0) * px
-                if abs(f_) < 1:
-                    continue
-                t = (cmap.get(cu) or {}).get("ticker") or cu
-                if "XXXX" in t or not re.match(r"^[A-Z0-9][A-Z0-9.\-]{0,9}$", t):   # 옛 CUSIP·임시 기호는 뺌
-                    continue
-                fl.append([t, name_of.get(t, nm), f_, "NEW" if not s0 else ("SOLD" if not s1 else "")])
+            fl = trades(*((H.get(cid) or {}).get("rows", {}) for H in (H0, H1)), k_of, lambda cu: (cmap.get(cu) or {}).get("ticker") or cu, name_of)
             fl.sort(key=lambda x: -x[2])
             rr = rrow.get(cid, {})
             dropped.append(dict(id=cid, ko=c.get("ko") or cid, person=c.get("person", ""),
@@ -268,6 +256,49 @@ def build(G, sel_dir, top100_path=None):
         keys.update(r[0] for r in score["rows"])
     return dict(sec="brief", p=latest, filed=fm, today=today, rule=dict(strong_new=STRONG_NEW, strong_dw=STRONG_DW),
                 cards=cards, by_q=by_q, score=score, axes=axes, dropped=dropped, top100=sorted(set(top100))), keys
+
+
+def trades(a, b, k_of, tk, name_of):
+    """앞·뒤 분기 보유 {cusip: [평가액, 주식 수, 이름]} → [[티커, 이름, 매매 금액, NEW·SOLD·""], …].
+
+    같은 티커의 CUSIP은 한 줄로 합친다 — 지주회사 전환·병합으로 번호만 바뀐 회사가 '신규 매수'로 나오지 않게(12/25: 엑슨모빌).
+    분할로 늘거나 준 주식(k_of)은 산 것도 판 것도 아니다(12/25: 국민연금 크라우드스트라이크)."""
+    by = {}
+    for i, rows in enumerate((a, b)):
+        for cu, r in rows.items():
+            t = re.sub(r"(XXXX|ZZZZ)$", "", tk(cu)) or cu   # FTD의 옛 CUSIP 표기(XOMXXXX → XOM), compute.norm_t와 같음
+            x = by.setdefault(t, [0.0, 0.0, 0.0, 0.0, ""])
+            x[2 * i] += r[0]
+            x[2 * i + 1] += r[1] * (1.0 if i else k_of.get(cu, 1.0))
+            x[4] = r[2]
+    out = []
+    for t, (v0, s0, v1, s1, nm) in by.items():
+        px = (v1 / s1) if s1 else ((v0 / s0) if s0 else 0)
+        f_ = (s1 - s0) * px
+        if abs(f_) < 1 or not re.match(r"^[A-Z0-9][A-Z0-9.\-]{0,9}$", t):   # 임시 기호는 뺌
+            continue
+        out.append([t, name_of.get(t, nm), f_, "NEW" if not s0 else ("SOLD" if not s1 else "")])
+    return out
+
+
+def split_k(sel_dir, p0, p1):
+    """{cusip: p0 뒤 p1까지 난 분할 배수} — 분할 달력(selection/db/splits.json)에서 틀린 것으로 확인된 종목은 뺀다."""
+    try:
+        cal = json.load(open(os.path.join(sel_dir, "db", "splits.json"), encoding="utf-8"))
+        okp = os.path.join(sel_dir, "db", "splits_ok.json")
+        bad = json.load(open(okp, encoding="utf-8"))["bad"] if os.path.exists(okp) else {}
+    except Exception as e:
+        print("분할 달력 못 읽음:", e)
+        return {}
+    out = {}
+    for c, v in cal.items():
+        k = 1.0
+        for d, f in v["sp"] + v.get("man", []):
+            if p0 and p0 < d <= p1 and c not in bad:
+                k *= f
+        if k != 1.0:
+            out[c] = k
+    return out
 
 
 def sel_rows(sel_dir, latest, ids):
