@@ -1,0 +1,977 @@
+{
+ "at": "2026-12-25",
+ "latest": "2026-09-30",
+ "ok": {
+  "00091E109": {
+   "t": "ABSI",
+   "name13f": "ABSCI CORPORATION",
+   "yahoo": "Absci Corporation",
+   "sp": [],
+   "seen": [
+    {
+     "q": "2023-12-31",
+     "k": 1.0,
+     "imp": 1.0,
+     "old": 1.061,
+     "new": 3.182,
+     "r": "ok"
+    }
+   ]
+  },
+  "00108J109": {
+   "t": "ACMR",
+   "name13f": "ACM Research",
+   "yahoo": "ACM Research, Inc.",
+   "sp": [
+    [
+     "2022-03-24",
+     3.0
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2022-03-31",
+     "k": 3.0,
+     "imp": 3.0,
+     "old": 0.243,
+     "new": 0.728,
+     "r": "ok"
+    }
+   ]
+  },
+  "00187Y100": {
+   "t": "APG",
+   "name13f": "API GROUP CORP",
+   "yahoo": "APi Group Corporation",
+   "sp": [
+    [
+     "2025-07-01",
+     1.5
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2025-09-30",
+     "k": 1.5,
+     "imp": 1.5,
+     "old": 0.673,
+     "new": 1.01,
+     "r": "ok"
+    }
+   ]
+  },
+  "00206R102": {
+   "t": "T",
+   "name13f": "ATT INC",
+   "yahoo": "AT&T Inc.",
+   "sp": [
+    [
+     "2022-04-11",
+     1.324
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2022-06-30",
+     "k": 1.324,
+     "imp": 1.324,
+     "old": 0.887,
+     "new": 1.174,
+     "r": "ok"
+    }
+   ]
+  },
+  "023586100": {
+   "t": "UHAL",
+   "name13f": "AMERCO",
+   "yahoo": "U-Haul Holding Company",
+   "sp": [
+    [
+     "2022-11-10",
+     10.0
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2022-12-31",
+     "k": 10.0,
+     "imp": 10.0,
+     "old": 0.118,
+     "new": 1.182,
+     "r": "ok"
+    }
+   ]
+  },
+  "032095101": {
+   "t": "APH",
+   "name13f": "AMPHENOL CORP NEW",
+   "yahoo": "Amphenol Corporation",
+   "sp": [
+    [
+     "2021-03-05",
+     2.0
+    ],
+    [
+     "2024-06-12",
+     2.0
+    ],
+    [
+     "2026-09-03",
+     2.0
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2024-06-30",
+     "k": 2.0,
+     "imp": 2.0,
+     "old": 0.584,
+     "new": 1.168,
+     "r": "ok"
+    },
+    {
+     "q": "2026-09-30",
+     "k": 2.0,
+     "imp": 2.0,
+     "old": 0.478,
+     "new": 0.956,
+     "r": "ok"
+    }
+   ]
+  },
+  "046353108": {
+   "t": "AZN",
+   "name13f": "ASTRAZENECA PLC ADR",
+   "yahoo": "AstraZeneca PLC",
+   "sp": [
+    [
+     "2026-02-02",
+     0.5
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2026-03-31",
+     "k": 0.5,
+     "imp": 0.5,
+     "old": 2.145,
+     "new": 1.073,
+     "r": "ok"
+    }
+   ]
+  },
+  "084423102": {
+   "t": "WRB",
+   "name13f": "BERKLEY W R CORP",
+   "yahoo": "W. R. Berkley Corporation",
+   "sp": [
+    [
+     "2022-03-24",
+     1.5
+    ],
+    [
+     "2024-07-11",
+     1.5
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2022-03-31",
+     "k": 1.5,
+     "imp": 1.5,
+     "old": 0.808,
+     "new": 1.212,
+     "r": "ok"
+    },
+    {
+     "q": "2024-09-30",
+     "k": 1.5,
+     "imp": 1.5,
+     "old": 0.722,
+     "new": 1.083,
+     "r": "ok"
+    }
+   ]
+  },
+  "088606108": {
+   "t": "BHP",
+   "name13f": "BHP GROUP LTD SPONSORED AD ADR",
+   "yahoo": "BHP Group Limited",
+   "sp": [
+    [
+     "2022-06-02",
+     1.121
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2022-06-30",
+     "k": 1.121,
+     "imp": 1.121,
+     "old": 0.727,
+     "new": 0.815,
+     "r": "ok"
+    }
+   ]
+  },
+  "093712107": {
+   "t": "BE",
+   "name13f": "BLOOM ENERGY CORP",
+   "yahoo": "Bloom Energy Corporation",
+   "sp": [],
+   "seen": [
+    {
+     "q": "2025-09-30",
+     "k": 1.0,
+     "imp": 1.0,
+     "old": 1.768,
+     "new": 3.536,
+     "r": "ok"
+    }
+   ]
+  },
+  "11271J107": {
+   "t": "BN",
+   "name13f": "Brookfield Corp",
+   "yahoo": "Brookfield Corporation Ltd.",
+   "sp": [
+    [
+     "2020-04-02",
+     1.5
+    ],
+    [
+     "2022-12-12",
+     1.237
+    ],
+    [
+     "2025-10-10",
+     1.5
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2025-12-31",
+     "k": 1.5,
+     "imp": 1.5,
+     "old": 0.669,
+     "new": 1.004,
+     "r": "ok"
+    }
+   ]
+  },
+  "136385101": {
+   "t": "CNQ",
+   "name13f": "CANADIAN NAT RES LTD",
+   "yahoo": "Canadian Natural Resources Limited",
+   "sp": [
+    [
+     "2022-08-22",
+     1.021
+    ],
+    [
+     "2024-06-11",
+     2.0
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2022-09-30",
+     "k": 1.021,
+     "imp": 1.021,
+     "old": 0.868,
+     "new": 0.886,
+     "r": "ok"
+    },
+    {
+     "q": "2024-06-30",
+     "k": 2.0,
+     "imp": 2.0,
+     "old": 0.466,
+     "new": 0.933,
+     "r": "ok"
+    }
+   ]
+  },
+  "14161W105": {
+   "t": "CDLX",
+   "name13f": "CARDLYTICS INC",
+   "yahoo": "Cardlytics, Inc.",
+   "sp": [
+    [
+     "2026-06-08",
+     0.1
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2026-06-30",
+     "k": 0.1,
+     "imp": 0.1,
+     "old": 4.276,
+     "new": 0.428,
+     "r": "ok"
+    }
+   ]
+  },
+  "217204106": {
+   "t": "CPRT",
+   "name13f": "COPART INC",
+   "yahoo": "Copart, Inc.",
+   "sp": [
+    [
+     "2022-11-04",
+     2.0
+    ],
+    [
+     "2023-08-22",
+     2.0
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2022-12-31",
+     "k": 2.0,
+     "imp": 2.0,
+     "old": 0.572,
+     "new": 1.145,
+     "r": "ok"
+    },
+    {
+     "q": "2023-09-30",
+     "k": 2.0,
+     "imp": 2.0,
+     "old": 0.472,
+     "new": 0.945,
+     "r": "ok"
+    }
+   ]
+  },
+  "221006109": {
+   "t": "CRVL",
+   "name13f": "CORVEL CORP",
+   "yahoo": "CorVel Corporation",
+   "sp": [
+    [
+     "2024-12-26",
+     3.0
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2024-12-31",
+     "k": 3.0,
+     "imp": 3.0,
+     "old": 0.34,
+     "new": 1.021,
+     "r": "ok"
+    }
+   ]
+  },
+  "22948Q101": {
+   "t": "CTO",
+   "name13f": "CTO RLTY GROWTH INC NEW",
+   "yahoo": "CTO Realty Growth, Inc.",
+   "sp": [
+    [
+     "2020-11-18",
+     1.228
+    ],
+    [
+     "2022-07-01",
+     3.0
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2022-09-30",
+     "k": 3.0,
+     "imp": 3.0,
+     "old": 0.307,
+     "new": 0.92,
+     "r": "ok"
+    }
+   ]
+  },
+  "24703L202": {
+   "t": "DELL",
+   "name13f": "DELL TECHNOLOGIES INC",
+   "yahoo": "Dell Technologies Inc.",
+   "sp": [
+    [
+     "2021-11-02",
+     1.973
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2021-12-31",
+     "k": 1.973,
+     "imp": 1.973,
+     "old": 0.54,
+     "new": 1.065,
+     "r": "ok"
+    }
+   ]
+  },
+  "252131107": {
+   "t": "DXCM",
+   "name13f": "Dexcom Inc",
+   "yahoo": "DexCom, Inc.",
+   "sp": [
+    [
+     "2022-06-13",
+     4.0
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2022-06-30",
+     "k": 4.0,
+     "imp": 4.0,
+     "old": 0.146,
+     "new": 0.583,
+     "r": "ok"
+    }
+   ]
+  },
+  "29364G103": {
+   "t": "ETR",
+   "name13f": "ENTERGY CORP NEW",
+   "yahoo": "Entergy Corporation",
+   "sp": [
+    [
+     "2024-12-13",
+     2.0
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2024-12-31",
+     "k": 2.0,
+     "imp": 2.0,
+     "old": 0.576,
+     "new": 1.152,
+     "r": "ok"
+    }
+   ]
+  },
+  "30292L107": {
+   "t": "FRPH",
+   "name13f": "FRP HLDGS INC",
+   "yahoo": "FRP Holdings, Inc.",
+   "sp": [
+    [
+     "2024-04-15",
+     2.0
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2024-06-30",
+     "k": 2.0,
+     "imp": 2.0,
+     "old": 0.464,
+     "new": 0.929,
+     "r": "ok"
+    }
+   ]
+  },
+  "311900104": {
+   "t": "FAST",
+   "name13f": "Fastenal",
+   "yahoo": "Fastenal Company",
+   "sp": [
+    [
+     "2025-05-22",
+     2.0
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2025-06-30",
+     "k": 2.0,
+     "imp": 2.0,
+     "old": 0.542,
+     "new": 1.083,
+     "r": "ok"
+    }
+   ]
+  },
+  "464287515": {
+   "t": "IGV",
+   "name13f": "ISHARES TR",
+   "yahoo": "iShares Expanded Tech-Software Sector ETF",
+   "sp": [
+    [
+     "2024-03-07",
+     5.0
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2024-03-31",
+     "k": 5.0,
+     "imp": 5.0,
+     "old": 0.21,
+     "new": 1.051,
+     "r": "ok"
+    }
+   ]
+  },
+  "464287614": {
+   "t": "IWF",
+   "name13f": "ISHARES RUSSELL 1000 GROWTH",
+   "yahoo": "iShares Russell 1000 Growth ETF",
+   "sp": [
+    [
+     "2026-04-29",
+     4.0
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2026-06-30",
+     "k": 4.0,
+     "imp": 4.0,
+     "old": 0.291,
+     "new": 1.165,
+     "r": "ok"
+    }
+   ]
+  },
+  "482480100": {
+   "t": "KLAC",
+   "name13f": "KLA CORPORATION",
+   "yahoo": "KLA Corporation",
+   "sp": [
+    [
+     "2026-06-12",
+     10.0
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2026-06-30",
+     "k": 10.0,
+     "imp": 10.0,
+     "old": 0.205,
+     "new": 2.049,
+     "r": "ok"
+    }
+   ]
+  },
+  "55826T102": {
+   "t": "SPHR",
+   "name13f": "MADISON SQUARE GRDN ENTERTNM",
+   "yahoo": "Sphere Entertainment Co.",
+   "sp": [
+    [
+     "2023-04-21",
+     2.165
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2023-06-30",
+     "k": 2.165,
+     "imp": 2.165,
+     "old": 0.464,
+     "new": 1.004,
+     "r": "ok"
+    }
+   ]
+  },
+  "59001A102": {
+   "t": "MTH",
+   "name13f": "MERITAGE HOMES CORP",
+   "yahoo": "Meritage Homes Corporation",
+   "sp": [
+    [
+     "2025-01-03",
+     2.0
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2025-03-31",
+     "k": 2.0,
+     "imp": 2.0,
+     "old": 0.461,
+     "new": 0.922,
+     "r": "ok"
+    }
+   ]
+  },
+  "595017104": {
+   "t": "MCHP",
+   "name13f": "MICROCHIP TECHNOLOGY INC",
+   "yahoo": "Microchip Technology Incorporated",
+   "sp": [
+    [
+     "2021-10-13",
+     2.0
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2021-12-31",
+     "k": 2.0,
+     "imp": 2.0,
+     "old": 0.567,
+     "new": 1.134,
+     "r": "ok"
+    }
+   ]
+  },
+  "61174X109": {
+   "t": "MNST",
+   "name13f": "MONSTER BEVERAGE CORP NEW",
+   "yahoo": "Monster Beverage Corporation",
+   "sp": [
+    [
+     "2023-03-28",
+     2.0
+    ],
+    [
+     "2026-08-11",
+     2.0
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2023-03-31",
+     "k": 2.0,
+     "imp": 2.0,
+     "old": 0.532,
+     "new": 1.064,
+     "r": "ok"
+    },
+    {
+     "q": "2026-09-30",
+     "k": 2.0,
+     "imp": 2.0,
+     "old": 0.433,
+     "new": 0.866,
+     "r": "ok"
+    }
+   ]
+  },
+  "670100205": {
+   "t": "NVO",
+   "name13f": "NOVO-NORDISK A S",
+   "yahoo": "Novo Nordisk A/S",
+   "sp": [
+    [
+     "2023-09-20",
+     2.0
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2023-09-30",
+     "k": 2.0,
+     "imp": 2.0,
+     "old": 0.562,
+     "new": 1.124,
+     "r": "ok"
+    }
+   ]
+  },
+  "67066G104": {
+   "t": "NVDA",
+   "name13f": "NVIDIA",
+   "yahoo": "NVIDIA Corporation",
+   "sp": [
+    [
+     "2021-07-20",
+     4.0
+    ],
+    [
+     "2024-06-10",
+     10.0
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2024-06-30",
+     "k": 10.0,
+     "imp": 10.0,
+     "old": 0.137,
+     "new": 1.367,
+     "r": "ok"
+    }
+   ]
+  },
+  "679580100": {
+   "t": "ODFL",
+   "name13f": "OLD DOMINION FREIGHT LINE IN",
+   "yahoo": "Old Dominion Freight Line, Inc.",
+   "sp": [
+    [
+     "2020-03-25",
+     1.5
+    ],
+    [
+     "2024-03-28",
+     2.0
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2024-03-31",
+     "k": 2.0,
+     "imp": 2.0,
+     "old": 0.541,
+     "new": 1.082,
+     "r": "ok"
+    }
+   ]
+  },
+  "697435105": {
+   "t": "PANW",
+   "name13f": "PALO ALTO NETWORKS INC",
+   "yahoo": "Palo Alto Networks, Inc.",
+   "sp": [
+    [
+     "2022-09-14",
+     3.0
+    ],
+    [
+     "2024-12-16",
+     2.0
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2024-12-31",
+     "k": 2.0,
+     "imp": 2.0,
+     "old": 0.532,
+     "new": 1.065,
+     "r": "ok"
+    }
+   ]
+  },
+  "703343103": {
+   "t": "PATK",
+   "name13f": "PATRICK INDS INC",
+   "yahoo": "Patrick Industries, Inc.",
+   "sp": [
+    [
+     "2024-12-16",
+     1.5
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2024-12-31",
+     "k": 1.5,
+     "imp": 1.5,
+     "old": 0.584,
+     "new": 0.875,
+     "r": "ok"
+    }
+   ]
+  },
+  "75062E106": {
+   "t": "RFL",
+   "name13f": "RAFAEL HLDGS INC",
+   "yahoo": "Rafael Holdings, Inc.",
+   "sp": [
+    [
+     "2025-05-09",
+     1.014
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2025-06-30",
+     "k": 1.014,
+     "imp": 1.014,
+     "old": 0.926,
+     "new": 0.938,
+     "r": "ok"
+    }
+   ]
+  },
+  "753422104": {
+   "t": "RPD",
+   "name13f": "RAPID7 INC",
+   "yahoo": "Rapid7, Inc.",
+   "sp": [],
+   "seen": [
+    {
+     "q": "2026-03-31",
+     "k": 1.0,
+     "imp": 1.0,
+     "old": 0.725,
+     "new": 0.362,
+     "r": "ok"
+    }
+   ]
+  },
+  "783513203": {
+   "t": "RYAAY",
+   "name13f": "Ryanair ADR",
+   "yahoo": "Ryanair Holdings plc",
+   "sp": [
+    [
+     "2024-09-30",
+     2.499
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2024-09-30",
+     "k": 2.499,
+     "imp": 2.499,
+     "old": 0.388,
+     "new": 0.97,
+     "r": "ok"
+    }
+   ]
+  },
+  "81762P102": {
+   "t": "NOW",
+   "name13f": "SERVICENOW INC",
+   "yahoo": "ServiceNow, Inc.",
+   "sp": [
+    [
+     "2025-12-18",
+     5.0
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2025-12-31",
+     "k": 5.0,
+     "imp": 5.0,
+     "old": 0.166,
+     "new": 0.832,
+     "r": "ok"
+    }
+   ]
+  },
+  "835699307": {
+   "t": "SONY",
+   "name13f": "SONY GROUP CORP ADR",
+   "yahoo": "Sony Group Corporation",
+   "sp": [
+    [
+     "2024-10-09",
+     5.0
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2024-12-31",
+     "k": 5.0,
+     "imp": 5.0,
+     "old": 0.219,
+     "new": 1.096,
+     "r": "ok"
+    }
+   ]
+  },
+  "88262P102": {
+   "t": "TPL",
+   "name13f": "TEXAS PACIFIC LAND CORPORATI",
+   "yahoo": "Texas Pacific Land Corporation",
+   "sp": [
+    [
+     "2024-03-27",
+     3.0
+    ],
+    [
+     "2025-12-23",
+     3.0
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2024-03-31",
+     "k": 3.0,
+     "imp": 3.0,
+     "old": 1.84,
+     "new": 1.104,
+     "r": "ok"
+    },
+    {
+     "q": "2025-12-31",
+     "k": 3.0,
+     "imp": 3.0,
+     "old": 0.308,
+     "new": 0.923,
+     "r": "ok"
+    }
+   ]
+  },
+  "892356106": {
+   "t": "TSCO",
+   "name13f": "TRACTOR SUPPLY CO",
+   "yahoo": "Tractor Supply Company",
+   "sp": [
+    [
+     "2024-12-20",
+     5.0
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2024-12-31",
+     "k": 5.0,
+     "imp": 5.0,
+     "old": 0.182,
+     "new": 0.912,
+     "r": "ok"
+    }
+   ]
+  }
+ },
+ "bad": {
+  "067901108": {
+   "t": "GOLD",
+   "name13f": "BARRICK GOLD CORP",
+   "yahoo": "Gold.com, Inc.",
+   "sp": [
+    [
+     "2022-06-07",
+     2.0
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2022-06-30",
+     "k": 2.0,
+     "imp": 1.156,
+     "old": 0.721,
+     "new": 1.442,
+     "r": "bad"
+    }
+   ]
+  }
+ },
+ "hold": {
+  "040919102": {
+   "t": "ARKB",
+   "name13f": "ARK 21Shares Bitcoin ETF",
+   "yahoo": "21shares Bitcoin ETF",
+   "sp": [
+    [
+     "2025-06-16",
+     3.0
+    ]
+   ],
+   "seen": [
+    {
+     "q": "2025-06-30",
+     "k": 3.0,
+     "imp": null,
+     "old": 0.435,
+     "new": 1.306,
+     "r": "hold"
+    }
+   ]
+  }
+ }
+}

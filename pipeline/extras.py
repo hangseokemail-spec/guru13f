@@ -216,23 +216,12 @@ def build(G, sel_dir, top100_path=None):
         H1 = json.load(gzip.open(os.path.join(hp, latest + ".json.gz")))
         H0 = json.load(gzip.open(os.path.join(hp, p0 + ".json.gz"))) if p0 else {}
         cmap = G.get("cmap", {})
+        tk = lambda cu: (cmap.get(cu) or {}).get("ticker") or cu  # noqa: E731
+        k_of = moved_k(H0, H1, split_k(sel_dir, p0, latest), tk)
         for cid, c in cands.items():
             if not c.get("current20") or cid in ids:
                 continue
-            a = (H0.get(cid) or {}).get("rows", {})
-            b = (H1.get(cid) or {}).get("rows", {})
-            fl = []
-            for cu in set(a) | set(b):
-                v0, s0 = (a.get(cu) or [0, 0, ""])[:2]
-                v1, s1, nm = (b.get(cu) or [0, 0, (a.get(cu) or [0, 0, ""])[2]])[:3]
-                px = (v1 / s1) if s1 else ((v0 / s0) if s0 else 0)
-                f_ = (s1 - s0) * px
-                if abs(f_) < 1:
-                    continue
-                t = (cmap.get(cu) or {}).get("ticker") or cu
-                if "XXXX" in t or not re.match(r"^[A-Z0-9][A-Z0-9.\-]{0,9}$", t):   # 옛 CUSIP·임시 기호는 뺌
-                    continue
-                fl.append([t, name_of.get(t, nm), f_, "NEW" if not s0 else ("SOLD" if not s1 else "")])
+            fl = trades(*((H.get(cid) or {}).get("rows", {}) for H in (H0, H1)), k_of, tk, name_of)
             fl.sort(key=lambda x: -x[2])
             rr = rrow.get(cid, {})
             dropped.append(dict(id=cid, ko=c.get("ko") or cid, person=c.get("person", ""),
@@ -268,6 +257,101 @@ def build(G, sel_dir, top100_path=None):
         keys.update(r[0] for r in score["rows"])
     return dict(sec="brief", p=latest, filed=fm, today=today, rule=dict(strong_new=STRONG_NEW, strong_dw=STRONG_DW),
                 cards=cards, by_q=by_q, score=score, axes=axes, dropped=dropped, top100=sorted(set(top100))), keys
+
+
+def norm_tk(cu, tk):
+    return re.sub(r"(XXXX|ZZZZ)$", "", tk(cu)) or cu   # FTD의 옛 CUSIP 표기(XOMXXXX → XOM), compute.norm_t와 같음
+
+
+KS = [1] + [x for k in (2, 3, 4, 5, 6, 7, 8, 10, 15, 20, 25, 30, 40, 50) for x in (k, 1 / k)]
+
+
+def moved_k(H0, H1, k_of, tk):
+    """{앞 분기 cusip: 주식 수에 곱할 배수}. 달력의 배수(k_of)를 모든 공시자의 실제 주식 수와 맞춰 본다.
+
+    - 분사는 야후가 배수로 적지만 주식 수는 늘지 않는다(2022년 AT&T 1.324). 주식 수가 그대로면 1로 둔다.
+    - 증권 번호가 바뀌면서 주식을 합치거나 쪼갠 회사는 달력에 없다. 주식 수와 가격이 함께 가리키는 배수를 쓰고, 정하지 못하면 None(그 줄을 싣지 않는다. 2026년 2분기 하니웰은 2대1 병합과 분사가 겹쳤다)."""
+    G = [{}, {}]
+    for i, H in enumerate((H0, H1)):
+        for f, rec in H.items():
+            for cu, r in rec.get("rows", {}).items():
+                x = G[i].setdefault(norm_tk(cu, tk), {"cu": set(), "f": {}})
+                x["cu"].add(cu)
+                v, s = x["f"].get(f, (0.0, 0.0))
+                x["f"][f] = (v + r[0], s + r[1])
+    out = {}
+    for t, x in G[0].items():
+        y = G[1].get(t)
+        cal = {cu: k_of[cu] for cu in x["cu"] if cu in k_of}
+        if not y or not (cal or not x["cu"] & y["cu"]):
+            out.update(cal)
+            continue
+        pair = [(x["f"][f], y["f"][f]) for f in x["f"] if f in y["f"] and x["f"][f][1] and y["f"][f][1] and x["f"][f][0]]
+        sh = [b[1] / a[1] for a, b in pair]
+        near = lambda q: sum(abs(v / q - 1) < 0.04 for v in sh)  # noqa: E731
+        m = np.median(sh) if sh else None
+        if cal:
+            for cu, k in cal.items():
+                if any(abs(k / q - 1) < 0.001 for q in KS):     # 배수가 딱 떨어지는 분할. 여럿이 함께 팔아도 취소하지 않고, 그대로 든 곳이 더 많을 때만 1로 본다
+                    out[cu] = 1.0 if near(1.0) > near(k) else k
+                else:
+                    out[cu] = k if m is None or len(pair) < 3 or abs(np.log(m / k)) < abs(np.log(m)) else 1.0
+            continue
+        # 번호가 바뀐 회사: 사고판 곳이 섞여 있으니 가운데 값이 아니라 같은 배수로 모인 곳의 수로 정한다
+        votes = {q: near(q) for q in KS}
+        k = max(KS, key=lambda q: (votes[q], q == 1))
+        if votes[k] < 2:     # 한 곳만 맞는 배수는 그곳이 사고판 결과일 수 있다. 가격이 이어지면 배수 없이, 아니면 싣지 않는다
+            k = 1.0
+        r = np.median([(b[0] / b[1]) / (a[0] / a[1]) for a, b in pair]) if pair else 0
+        odd = k == 1 and len(sh) > 1 and near(m) * 2 > len(sh) and abs(m - 1) >= 0.04     # 여럿의 주식 수가 똑같이 바뀌었는데 딱 떨어지는 배수가 아니면 무슨 일인지 모른다
+        good = bool(pair) and not odd and 0.55 < r * k < 1.8
+        out.update({cu: float(k) if good else None for cu in x["cu"]})
+    return out
+
+
+def trades(a, b, k_of, tk, name_of):
+    """앞·뒤 분기 보유 {cusip: [평가액, 주식 수, 이름]} → [[티커, 이름, 매매 금액, NEW·SOLD·""], …].
+
+    같은 티커의 CUSIP은 한 줄로 합친다 — 지주회사 전환·병합으로 번호만 바뀐 회사가 '신규 매수'로 나오지 않게(12/25: 엑슨모빌).
+    분할로 늘거나 준 주식(k_of)은 산 것도 판 것도 아니다(12/25: 국민연금 크라우드스트라이크)."""
+    by, skip = {}, set()   # skip = 배수를 정하지 못한 회사. 앞뒤 분기에 다 들고 있으면 싣지 않는다
+    for i, rows in enumerate((a, b)):
+        for cu, r in rows.items():
+            t = norm_tk(cu, tk)
+            x = by.setdefault(t, [0.0, 0.0, 0.0, 0.0, ""])
+            x[2 * i] += r[0]
+            k = 1.0 if i else k_of.get(cu, 1.0)
+            if k is None:
+                skip.add(t)
+            x[2 * i + 1] += r[1] * (k or 1.0)
+            x[4] = r[2]
+    out = []
+    for t, (v0, s0, v1, s1, nm) in by.items():
+        px = (v1 / s1) if s1 else ((v0 / s0) if s0 else 0)
+        f_ = (s1 - s0) * px
+        if (t in skip and s0 and s1) or abs(f_) < 1 or not re.match(r"^[A-Z0-9][A-Z0-9.\-]{0,9}$", t):   # 임시 기호는 뺌
+            continue
+        out.append([t, name_of.get(t, nm), f_, "NEW" if not s0 else ("SOLD" if not s1 else "")])
+    return out
+
+
+def split_k(sel_dir, p0, p1):
+    """{cusip: p0 뒤 p1까지 난 분할 배수} — 분할 달력(selection/db/splits.json)에서 틀린 것으로 확인된 종목은 뺀다."""
+    try:
+        cal = json.load(open(os.path.join(sel_dir, "db", "splits.json"), encoding="utf-8"))
+        okp = os.path.join(sel_dir, "db", "splits_ok.json")
+        bad = json.load(open(okp, encoding="utf-8"))["bad"] if os.path.exists(okp) else {}
+    except (OSError, ValueError, KeyError) as e:   # 보정 없이 내면 분할이 '산 것'으로 나온다 — 멈추고 고친다
+        raise RuntimeError(f"분할 달력(selection/db/splits*.json)을 못 읽어 빠진 구루의 산 것과 판 것을 만들지 않음: {e}") from e
+    out = {}
+    for c, v in cal.items():
+        k = 1.0
+        for d, f in v["sp"] + v.get("man", []):
+            if p0 and p0 < d <= p1 and c not in bad:
+                k *= f
+        if k != 1.0:
+            out[c] = k
+    return out
 
 
 def sel_rows(sel_dir, latest, ids):

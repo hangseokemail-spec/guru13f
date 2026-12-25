@@ -38,8 +38,12 @@
 ## 4-1. 분할 보정 (2026-12-22 다7 — 2027-02-18 갱신 때 켬)
 옛 보정은 가격이 0.4~2.5배 밖으로 바뀔 때만 돌아 2대1·3대2 분할을 −50%·−33% 손실로 셌다. 분기 갱신 때 `fetch` 뒤에 `python3 selection/splits.py --latest <분기>`(분할 달력)를 돌리고, 2027-02-18에 `rank13f.py`의 `SPLIT_FIX`를 True로 바꾼 뒤 `rank`를 돌린다. 명단 글도 그때 함께 바꾼다. 그전에는 `rank --shadow`(db/shadow/)로만 본다 — `rank`는 공개 명단(history.jsonl 마지막 줄)을 바로 바꾼다. 2026-09-30 그림자: 빠짐 semper·dorsey, 들어옴 thirdavenue·tiger.
 
+**목록 방식(2026-12-25)**: `SPLIT_LIST`를 켜면(지금은 꺼 둠) `db/splits_ok.json`의 확인된 종목만 바로잡는다. 달력을 새로 받은 뒤에는 `python3 selection/splits.py check --latest <분기>`를 꼭 돌린다. 13F 분기말 값의 비율과 야후 분할 반영 종가의 비율로 실제 배수를 셈해, 달력과 4% 안에서 맞으면 `ok`, 어긋나면 `bad`, 종가를 못 받으면 `hold`(옛 보정 그대로)다. `bad`는 달력 전체를 켜도 쓰지 않는다. 첫 사례는 배릭골드다. 옛 티커 GOLD를 Gold.com이 쓰면서 그 회사의 2022년 2대1 분할이 배릭에 붙어 있었다. 이미 낸 명단은 `rank`를 다시 돌리기 전까지 바뀌지 않는다.
+
+**2027-02-18에 켜기 전에 고칠 것(12/25 점검)**: ① UHAL 2022년 4분기는 10대1 분할이 아니라 의결권 없는 주식 9주를 나눠 준 것이다. 두 주식 값으로 셈한 수익률은 +9.0%다(지금 목록은 +18.2%). ② `check`는 달력과 종가가 모두 야후라 야후의 기록이 틀리면 함께 틀린다. 배수가 큰 종목은 공시로 한 번 더 본다. ③ 이미 확인한 종목에 새 분할이 더해진 날 야후가 실패하면 옛 확인까지 보류로 빠진다. ④ 야후가 모두 실패하면 확인 0으로 저장된다. ⑤ 타이거와 도시의 3년 수익률 차이는 0.07%p라 작은 보정에도 자리가 바뀐다.
+
 ## 5. 분기 갱신 때 순서
-1. `python3 selection/rank13f.py fetch --latest <새 분기말>` → `rank --latest <새 분기말>`
+1. `python3 selection/rank13f.py fetch --latest <새 분기말>` → `python3 selection/splits.py --latest <새 분기말>` → `python3 selection/splits.py check --latest <새 분기말>` → `rank --latest <새 분기말>`
 2. 뽑힌 30곳으로 화면 자료(`data/`)를 다시 만든다. 새로 들어온 곳은 `profiles.json`·`names_ko.json`에 소개와 한글 이름을 더하고, 빠진 곳은 4절대로 옮긴다.
 3. 화면에 '이번 분기 구루 선정' 표(구간별 성과·순위·뽑힌 이유, SPY 비교)를 보여 준다.
 4. core/STATUS.md 13F 줄에 한 줄.
