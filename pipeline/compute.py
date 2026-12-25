@@ -230,6 +230,13 @@ chg = pd.DataFrame(chg_rows, columns=["firm", "period", "key", "status", "chg", 
 print("정합성 안 맞는 변화 행 제외:", int((~chg["ok"]).sum()), "/", len(chg))
 chg = chg[chg["ok"]].reset_index(drop=True)
 
+# 한 공시를 두 번 더했는지 확인: 보유 종목 대부분의 주식 수가 한 분기에 똑같이 두 배(또는 절반)가 되는 일은 실제 매매가 아니다.
+_ck = chg[chg["status"].isin(["ADD", "REDUCE", "SAME"]) & chg["period"].isin(disp)].groupby(["firm", "period"])["chg"]
+_dbl = [(f_, p_, round(float(x.median()), 3)) for (f_, p_), x in _ck
+        if len(x) >= 5 and (((x - 1).abs() < 0.12).mean() >= 0.5 or ((x + 0.5).abs() < 0.06).mean() >= 0.5)]
+if _dbl:
+    raise SystemExit(f"주식 수가 통째로 두 배·절반이 된 공시가 있음(같은 공시를 두 번 더했는지 볼 것): {_dbl}")
+
 # 보유 연속 분기 (streak)
 present = eq[["firm", "period", "key"]].copy()
 present["pi"] = present["period"].map(pidx)
@@ -885,6 +892,9 @@ for k in sorted(stock_keys):
         acts[f2] = "".join(x or "." for x in arr)
     srecs.append(dict(k=k, n=name_of.get(k, k), s=sector_of.get(k, "미분류"), px=k in col, h=hold, a=acts))
 write_records(os.path.join(DATA, "stocks.json"), srecs)
+import moves
+from extras import AXES
+moves.add(DATA, AXES)   # 첫 화면 자료(sec="moves")
 
 wk_idx = [i for i in pd.Series(np.arange(len(T)), index=T).resample("W-FRI").last().dropna().astype(int)]
 wk_idx = [i for i in wk_idx if i >= tix(pd.Timestamp(disp[0]) - pd.Timedelta(days=60))]

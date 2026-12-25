@@ -11,6 +11,7 @@
 쓰기:
   python3 selection/rank13f.py fetch            # SEC에서 받아 selection/db/holdings/<분기>.json.gz 저장(있는 분기는 건너뜀)
   python3 selection/splits.py [--latest 2026-09-30]          # 분할 달력(야후) → selection/db/splits.json
+  python3 selection/splits.py check [--latest 2026-09-30]    # 달력을 13F 값과 맞춰 봄 → selection/db/splits_ok.json(순위가 쓰는 목록)
   python3 selection/rank13f.py rank --shadow                  # 분할 달력으로 고친 순위를 db/shadow/에만
   python3 selection/rank13f.py rank [--latest 2026-09-30]   # 순위·선정 → selection/db/ranks/<분기>.json, history.jsonl에 한 줄 더함
 기록은 지우지 않는다(db/ 아래는 덧붙이기만).
@@ -175,6 +176,20 @@ def save_all(have):
 # ---------- 가격·수익률 ----------
 SPLIT_FIX = False   # 공식 순위는 옛 보정 그대로. 2027-02-18 분기 갱신 때 True로(명단·글을 함께 바꿈). 새 순위는 `rank --shadow`가 db/shadow/<분기>.json에만 적는다(12/22 다7)
 
+SPLIT_LIST = False  # 2027-02-18 갱신 때 켠다. 켜 두면 누가 `rank`를 돌리는 순간 공개한 30곳이 바뀐다.
+#    달력 전체(SPLIT_FIX)를 켜기 전까지 쓰는 목록 방식(12/25): 13F 값과 야후 주가가 같은 배수를 가리킨 종목만 db/splits_ok.json대로 바로잡고, 나머지는 옛 보정. 이미 낸 명단은 `rank`를 다시 돌리기 전까지 그대로다
+
+def _ok_file():
+    try:
+        with open(os.path.join(DB, 'splits_ok.json'), encoding='utf-8') as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return {'ok': {}, 'bad': {}}
+
+def load_ok():
+    """selection/splits.py check가 확인한 종목만 {cusip: [[효력일, 배수], …]} — 빈 목록은 '분할이 아님을 확인'."""
+    return {c: v['sp'] for c, v in _ok_file()['ok'].items()}
+
 def same_split(a, b):
     """같은 기업행사인가 — 효력일 7일 안, 배수 3% 안."""
     return abs((date.fromisoformat(a[0]) - date.fromisoformat(b[0])).days) <= 7 and abs(a[1] / b[1] - 1) < 0.03
@@ -184,7 +199,8 @@ def load_splits():
     야후가 나중에 같은 건을 넣으면 man은 버린다(두 번 곱하지 않게). 파일이 없으면 멈춘다 — 옛 방식으로 조용히 돌아가지 않게.
     야후 배수에는 분사 보정(1.973·1.324 등)도 섞여 있다. 곱하면 '분사 몫을 모회사에 다시 넣은' 수익률이고, 받은 주식을 그대로 들고 있던 수익률과는 다르다 — 2027-02-18 전환 때 따로 검증."""
     with open(os.path.join(DB, 'splits.json'), encoding='utf-8') as f:
-        return {c: v['sp'] + [m for m in v.get('man', []) if not any(same_split(m, x) for x in v['sp'])] for c, v in json.load(f).items()}
+        bad = _ok_file()['bad']   # 달력이 틀린 종목(다른 회사가 물려받은 티커의 분할) — '분할 없음'으로 본다
+        return {c: [] if c in bad else v['sp'] + [m for m in v.get('man', []) if not any(same_split(m, x) for x in v['sp'])] for c, v in json.load(f).items()}
 
 SPLITS = [2, 3, 4, 5, 6, 8, 10, 15, 20, 25, 30, 40, 50, 1/2, 1/3, 1/4, 1/5, 1/8, 1/10, 1/15, 1/20, 1/25, 1/30, 1/40, 1/50]
 
@@ -290,7 +306,9 @@ def rank(latest, shadow=False):
     Q = {p: load_q(p) for p in periods}
     miss = [p for p in periods if not Q[p]]
     if miss: sys.exit(f'모자란 분기: {miss} — 먼저 fetch')
-    fr = firm_returns(periods, Q, load_splits() if (shadow or SPLIT_FIX) else None)
+    if (shadow or SPLIT_FIX or SPLIT_LIST) and _ok_file().get('latest') != latest:
+        sys.exit(f'분할 확인이 {latest} 것이 아님 — 먼저 `python3 selection/splits.py --latest {latest}`와 `splits.py check --latest {latest}`')
+    fr = firm_returns(periods, Q, load_splits() if (shadow or SPLIT_FIX) else load_ok() if SPLIT_LIST else None)
     # 비교 기준: 모든 후보 보유를 합친 것이 아니라 SPY 분기 수익(같은 방식, SPY CUSIP 78462F103)
     spy = {}
     for a, b in zip(periods, periods[1:]):

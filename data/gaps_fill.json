@@ -1,5 +1,5 @@
 {
- "at": "2026-12-20T11:53+09:00",
+ "at": "2026-12-24T08:48+09:00",
  "_설명": "허브 core/tools/fill_gaps.py guru13f — 업종 미분류를 공동 풀 업종으로 채운 칸(src·asof, 분기 업종 비중도 그만큼 옮김)과 빈 칸 까닭(na 원래 없음·blocked 원천 없음·open 원인 미확인) 개수. 값을 지어내지 않음.",
  "filled": [
   {
@@ -707,7 +707,7 @@
  ],
  "why": {
   "na": {
-   "신규 편입 — 직전 분기 비교 없음": 2229,
+   "신규 편입 — 직전 분기 비교 없음": 2224,
    "첫 분기 — 직전 보유가 없어 매매 효과 없음": 60,
    "그 열이 늦게 시작 — 시작 전 구간": 609,
    "13F 이력이 그 분기 수보다 짧음": 9,
@@ -715,7 +715,7 @@
    "신규·순위 밖 — 비교할 순위 없음": 323
   },
   "blocked": {
-   "매매 뒤 수익률 — 가격 없음(합병·상폐·티커 바뀜 추정)": 1281
+   "매매 뒤 수익률 — 가격 없음(합병·상폐·티커 바뀜 추정)": 1263
   },
   "open": {
    "매매 뒤 수익률 — SWIM 시세 풀에 있음(map_prices가 풀에서 읽으면 채워짐)": 9,
@@ -728,7 +728,7 @@
    "매매 뒤 수익률 — VT 시세 풀에 있음(map_prices가 풀에서 읽으면 채워짐)": 3,
    "picks sells.hit 칸": 1,
    "picks sells.avg 칸": 1,
-   "compare rows.buys3 칸": 40,
+   "compare rows.buys3 칸": 38,
    "compare rows.sell_hit 칸": 1,
    "quarter groups.spy.sell10 칸": 15,
    "quarter groups.qqq.sell10 칸": 15,
@@ -738,6 +738,9 @@
    "brief cards.outflow.lag.q_to_filed 칸": 1,
    "brief cards.outflow.lag.filed_to_now 칸": 1,
    "brief cards.outflow.lag.q_to_now 칸": 1,
+   "brief cards.split.lag.q_to_filed 칸": 5,
+   "brief cards.split.lag.q_to_now 칸": 5,
+   "brief cards.split.lag.filed_to_now 칸": 4,
    "brief by_q.2025-12-31.inflow.lag.q_to_filed 칸": 1,
    "brief by_q.2025-12-31.inflow.lag.filed_to_now 칸": 1,
    "brief by_q.2025-12-31.inflow.lag.q_to_now 칸": 1,
@@ -756,8 +759,8 @@
  },
  "count": {
   "filled": 78,
-  "na": 5093,
-  "blocked": 1281,
-  "open": 249
+  "na": 5088,
+  "blocked": 1263,
+  "open": 261
  }
 }

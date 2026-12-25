@@ -7,10 +7,11 @@
 - **새 버전이 나오면 말 없이도 더 나은 지능으로 바꾸고, 점검하고, 나온 오류는 바로 고친다**(12/22 05:43 석스님, 상시) — 원문·절차 허브 `core/models/README.md` 0절, 지금 모델 이름은 허브 `core/models/roles.json` 등급으로 읽는다.
 - 화면: https://hangseokemail-spec.github.io/guru13f/ (이 저장소 main 브랜치 그대로 GitHub Pages)
 - 같은 앱의 claude.ai 아티팩트: https://claude.ai/artifact/BAkzozD2FQSvQkFLuMZLJc — 옛 사본(12/8에 코드·기업 정보 캐시를 이 저장소 `pipeline/`로 옮김, 이제 저장소가 원본).
-- 갱신: 예약 작업 "13F 구루 트래커 분기 업데이트"(매년 2·5·8·11월 18일 10:23 KST)가 **`doc/분기갱신_절차.md`** 순서대로(selection → `pipeline/build_data.py` → 글 `pipeline/copy/<분기말>.json` → 마무리) `data/`를 다시 짓는다. **2026-12-08부터 수집·계산 코드는 이 저장소 `pipeline/`에 있다**(아티팩트 사본에서 옮김 — 30곳, 새 칸 brief는 `pipeline/extras.py`). 화면 버전은 `index.html` 아래 `v2.0`. `index.html`은 손으로 고친 정적 파일. `data/profiles.json`·`data/names_ko.json`은 build_data.py가 없는 줄만 더한다(있는 줄은 그대로).
+- 갱신: 예약 작업 "13F 구루 트래커 분기 업데이트"(매년 2·5·8·11월 18일 10:23 KST)가 **`doc/분기갱신_절차.md`** 순서대로(selection → `pipeline/build_data.py` → 글 `pipeline/copy/<분기말>.json` → 마무리) `data/`를 다시 짓는다. **2026-12-08부터 수집·계산 코드는 이 저장소 `pipeline/`에 있다**(아티팩트 사본에서 옮김 — 30곳, 새 칸 brief는 `pipeline/extras.py`). 화면 버전은 `index.html` 아래 `v3.0`. `index.html`은 손으로 고친 정적 파일. `data/profiles.json`·`data/names_ko.json`은 build_data.py가 없는 줄만 더한다(있는 줄은 그대로).
 - **가판대 카드 요약은 이 앱이 직접 쓴다(O-guru13f-카드요약, 2026-12-02 선생님 "앱이 요약 써서 주고 가판대는 전시만")**: 분기 갱신이 `data/stats.json`을 다시 쓸 때 맨 앞 `sec: "info"` 줄에 `summary` 칸을 꼭 넣는다 — 그 분기 구루들의 움직임을 관통하는 핵심 한 문장, 한다체, 80자 안팎, 결론이나 질문으로 끝맺음, 말줄임표·"~를 다룹니다"·제목 되풀이 금지. 가판대(hub.js `guru13f` 어댑터)가 이 칸을 그대로 카드에 싣고 따로 요약하지 않는다. 비우면 카드 문장이 빈다. 다시 쓸 때 지난 분기 문장을 남기지 말고 새 분기로 새로 쓴다. **(2026-12-05 전체 공지 — 선생님 "발행할때 요약본 제대로 보내라고")**: 이 summary 쓰기는 분기 갱신 **발행 단계 안의 필수 점검**이다 — 서버 card-check(하루 두 번 10:10·23:10, 토 15:40)가 최신 호 summary가 비면 이 앱 편지함으로 자동 되묻는다. 앱 등록·화면 개편 편지를 보낼 때는 끝에 `## 가판대 카드` 칸(허브 core/signal/README.md 2-1절)을 붙인다.
 - **구루 30곳(2026-12-08 석스님 "20개 아니라 30개 보자. 앞으로는 30개를 대상으로")**: 1·4·12·20분기 상위 10곳씩 + 채움으로 30곳(`selection/RULES.md` 맨 위, rank13f.py `PICK=10·TOTAL=30`). 화면은 O-guru13f-1 재구축 때 30곳 + 전달 방식 개편(허브 `core/orders/guru13f.md`). 20곳으로 되돌리지 않는다(허브 결정 고정 P-20261208-5).
 - **구루 선정(선생님 결정 2026-11-28 — 수는 위 줄이 우선)**: 다음 분기 갱신(2027-02-18)부터 화면의 20곳은 고정 명단이 아니라 `selection/RULES.md` 기준(후보 89곳 중 직전 1·4·12·20개 분기 수익률 상위 5곳씩, 겹치면 4분기·1분기 다음 순위로 번갈아 채움)으로 고른다. 도구 `selection/rank13f.py`(fetch → rank). 기록 `selection/db/`는 지우지 않는다(덧붙이기만, 빠진 구루 자료는 db/retired/로 옮김).
+- **첫 화면(2026-12-24 석스님이 고르신 시안, v3.0)**: 자료는 `data/stats.json`의 `sec:"moves"`(`pipeline/moves.py`, compute.py가 마지막에 부름). 늘린 곳·줄인 곳은 비중이 아니라 주식 수(2% 초과)로 세고, 오른쪽 합계만 비중 변화다. 움직인 곳이 많은 13종목만 첫 화면에 두고 나머지와 거래 금액·공시 뒤 주가는 아래 펼치기에 둔다. 제목은 자료에서 만든다(손으로 쓰지 않음).
 - 통합 계획 5절 계약: 방출기는 `data/*`의 분기 매매를 읽는다. `data/stats.json`의 `quarter`(buy10·sell10·consensus 등)와 `data/firms/<id>.json`의 `trades` 칸 이름·위치를 바꾸기 전에 core/STATUS.md '계약 변경 예고'에 먼저 적는다.
 - **자료 지도(2026-12-03 지휘 본부 O-hq-자료지도)**: 새 기능·새 분석을 만들 때는 먼저 허브 `core/data/CATALOG.md`(자료 지도)를 본다 — 이미 있는 자료(토스 거래대금 상위·한투 신고가·Finnhub 내부자 거래·SEC 재무·시세 풀 등)는 다시 모으지 않고 풀에서 읽는다. 없는 자료가 필요하면 전략실에 원천 요청(허브 `core/signal/hq/inbox/`).
 - 진행 기록: hangseokemail-spec.github.io 저장소 `core/STATUS.md`의 '13F' 줄만 고친다.
@@ -24,3 +25,6 @@
   - **공용 자료실**: 그림·음악·목소리·영상은 공용 자료실(허브 `core/assets/README.md`, 드라이브 `AI/공용 자료실`, 목록 시트 「공용 자료실 목록」)에 모으고, 새로 만들기 전에 목록에서 먼저 찾는다(화면 그림은 코드라 평소 할 일 없음).
   - **모델 등급**: 모델 이름을 새로 박지 않고 허브 `core/models/roles.json` 등급(top·judge·work·fast)을 읽는다. 판정·선정 위원회는 그날의 top/judge 모델, 모델이 바뀐 뒤 첫 점검은 기록에 '모델 바뀜'(`core/models/README.md` 5절).
   - **융합 운영**(`core/fusion/README.md`, 과목 지도는 기업 서재 `core/fusion/subjects/top100.md`를 TOP100과 함께 씀): ① 분기 갱신이 끝날 때 그 '최근 발견'에 한 줄 ② 판단은 예측 한 줄로(투자 `core/calls/`) ③ 확신 80 미만이면 전략실에 묻기("확신 N — 이유, 제가 고르면 A") ④ 다른 과목에 쓸 만한 것은 `core/fusion/links.jsonl` 한 줄.
+
+## 글 말투
+- **글은 처음부터 경제지 말투로**(12/23 석스님) — 쓰기 전에 허브 `core/polish/STYLE.md`(사실은 기사체, 총평은 한 사람이 쓴 사설체), 쓴 뒤 허브 `python3 core/polish/plain.py --warn-only <파일>`에 걸린 문장은 쓴 사람이 고친다. 발행 시각은 이 검사 때문에 늦추지 않는다.
