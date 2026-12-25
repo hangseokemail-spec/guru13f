@@ -287,17 +287,24 @@ def moved_k(H0, H1, k_of, tk):
             out.update(cal)
             continue
         pair = [(x["f"][f], y["f"][f]) for f in x["f"] if f in y["f"] and x["f"][f][1] and y["f"][f][1] and x["f"][f][0]]
-        m = np.median([b[1] / a[1] for a, b in pair]) if pair else None
+        sh = [b[1] / a[1] for a, b in pair]
+        near = lambda q: sum(abs(v / q - 1) < 0.04 for v in sh)  # noqa: E731
+        m = np.median(sh) if sh else None
         if cal:
             for cu, k in cal.items():
-                out[cu] = k if m is None or len(pair) < 3 or abs(np.log(m / k)) < abs(np.log(m)) else 1.0
+                if any(abs(k / q - 1) < 0.001 for q in KS):     # 배수가 딱 떨어지는 분할. 여럿이 함께 팔아도 취소하지 않고, 그대로 든 곳이 더 많을 때만 1로 본다
+                    out[cu] = 1.0 if near(1.0) > near(k) else k
+                else:
+                    out[cu] = k if m is None or len(pair) < 3 or abs(np.log(m / k)) < abs(np.log(m)) else 1.0
             continue
         # 번호가 바뀐 회사: 사고판 곳이 섞여 있으니 가운데 값이 아니라 같은 배수로 모인 곳의 수로 정한다
-        sh = [b[1] / a[1] for a, b in pair]
-        votes = {q: sum(abs(x / q - 1) < 0.04 for x in sh) for q in KS}
+        votes = {q: near(q) for q in KS}
         k = max(KS, key=lambda q: (votes[q], q == 1))
+        if votes[k] < 2:     # 한 곳만 맞는 배수는 그곳이 사고판 결과일 수 있다. 가격이 이어지면 배수 없이, 아니면 싣지 않는다
+            k = 1.0
         r = np.median([(b[0] / b[1]) / (a[0] / a[1]) for a, b in pair]) if pair else 0
-        good = votes[k] > 0 and 0.55 < r * k < 1.8
+        odd = k == 1 and len(sh) > 1 and near(m) * 2 > len(sh) and abs(m - 1) >= 0.04     # 여럿의 주식 수가 똑같이 바뀌었는데 딱 떨어지는 배수가 아니면 무슨 일인지 모른다
+        good = bool(pair) and not odd and 0.55 < r * k < 1.8
         out.update({cu: float(k) if good else None for cu in x["cu"]})
     return out
 

@@ -108,5 +108,11 @@ else:
     H = [{f: {'rows': {c: [v, n, 'x']}} for f in 'abc'} for c, v, n in (('O', 1000, 100), ('N', 1000, 61))]
     kk = moved_k(*H, {}, lambda c: 'T')
     ok(kk == {'O': None} and trades(H[0]['a']['rows'], H[1]['a']['rows'], kk, lambda c: 'T', {}) == [], '배수를 정하지 못하면 싣지 않음')
+def three(n1, p1, cu, cal):
+    X = [{f: {'rows': {'c1': [10000, 100, 'x']}} for f in 'abc'}, {f: {'rows': {cu: [n * p1, n, 'x']}} for f, n in zip('abc', n1)}]
+    kk = moved_k(*X, cal, lambda c: 'T')
+    return [round(sum(y[2] for y in trades(X[0][f]['rows'], X[1][f]['rows'], kk, lambda c: 'T', {}))) for f in 'abc']
+ok(three([100, 120, 200], 50, 'c1', {'c1': 2.0}) == [-5000, -4000, 0], '달력에 있는 2대1 분할은 둘이 함께 팔아도 취소하지 않음')
+ok(three([130, 150, 200], 60, 'c2', {}) == [1800, 3000, 6000], '번호가 바뀐 회사의 배수는 한 곳만 맞는 것으로 정하지 않음')
 ok(S.judge(1.021, 1.0) == 'bad' and S.judge(1.021, 1.021) == 'ok' and R.SPLIT_LIST is False, '작은 배수도 가르고, 순위 목록은 2월까지 꺼 둠')
 print(f'분할 시험 {n}개 통과')
