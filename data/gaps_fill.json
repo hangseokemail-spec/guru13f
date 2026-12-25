@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T08:48+09:00",
+ "at": "2026-12-25T11:57+09:00",
  "_설명": "허브 core/tools/fill_gaps.py guru13f — 업종 미분류를 공동 풀 업종으로 채운 칸(src·asof, 분기 업종 비중도 그만큼 옮김)과 빈 칸 까닭(na 원래 없음·blocked 원천 없음·open 원인 미확인) 개수. 값을 지어내지 않음.",
  "filled": [
   {
@@ -715,11 +715,12 @@
    "신규·순위 밖 — 비교할 순위 없음": 323
   },
   "blocked": {
-   "매매 뒤 수익률 — 가격 없음(합병·상폐·티커 바뀜 추정)": 1263
+   "매매 뒤 수익률 — 가격 없음(합병·상폐·티커 바뀜 추정)": 1257
   },
   "open": {
    "매매 뒤 수익률 — SWIM 시세 풀에 있음(map_prices가 풀에서 읽으면 채워짐)": 9,
    "매매 뒤 수익률 — XERS 시세 풀에 있음(map_prices가 풀에서 읽으면 채워짐)": 9,
+   "매매 뒤 수익률 — ATHM 시세 풀에 있음(map_prices가 풀에서 읽으면 채워짐)": 6,
    "매매 뒤 수익률 — PRTH 시세 풀에 있음(map_prices가 풀에서 읽으면 채워짐)": 6,
    "매매 뒤 수익률 — WRB 시세 풀에 있음(map_prices가 풀에서 읽으면 채워짐)": 9,
    "holdings rows 칸": 38,
@@ -753,14 +754,14 @@
    "brief by_q.2026-09-30.outflow.lag.q_to_filed 칸": 1,
    "brief by_q.2026-09-30.outflow.lag.filed_to_now 칸": 1,
    "brief by_q.2026-09-30.outflow.lag.q_to_now 칸": 1,
-   "brief dropped.buys 칸": 26,
-   "brief dropped.sells 칸": 25
+   "brief dropped.buys 칸": 29,
+   "brief dropped.sells 칸": 26
   }
  },
  "count": {
   "filled": 78,
   "na": 5088,
-  "blocked": 1263,
-  "open": 261
+  "blocked": 1257,
+  "open": 271
  }
 }
